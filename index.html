@@ -475,6 +475,89 @@ html, body {
         color: #0f172a !important;
       }
 
+      /* 🟢 Consumer 360 Mobile & Theme Readability Fix */
+      #c360-modal-body .c360-card {
+        background: var(--card-bg) !important;
+        border: 1px solid var(--border) !important;
+        color: var(--text-main) !important;
+      }
+
+      #c360-modal-body .c360-subcard {
+        background: var(--sidebar-btn-bg) !important;
+        border: 1px solid var(--border) !important;
+      }
+
+      #c360-modal-body .detail-label {
+        color: var(--text-muted) !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+      }
+
+      #c360-modal-body .detail-value {
+        color: var(--text-main) !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        word-break: break-word !important;
+      }
+
+      /* 🌙 Dark Mode Support for Consumer 360 */
+      body.dark-mode #consumer-360-modal > div {
+        background: #121418 !important;
+        border-color: #2563eb !important;
+      }
+
+      body.dark-mode #c360-modal-body {
+        background: #121418 !important;
+      }
+
+      body.dark-mode #c360-modal-body .c360-card {
+        background: #1e222b !important;
+        border-color: #2d323f !important;
+      }
+
+      body.dark-mode #c360-modal-body .c360-subcard {
+        background: #171a21 !important;
+        border-color: #2d323f !important;
+      }
+
+      body.dark-mode #c360-modal-body .detail-value {
+        color: #f1f5f9 !important;
+      }
+
+      body.dark-mode #c360-modal-body .detail-label {
+        color: #94a3b8 !important;
+      }
+
+      /* 📱 Mobile 1-Column Responsive Layout */
+      @media (max-width: 768px) {
+        #c360-modal-body {
+          padding: 10px 8px !important;
+        }
+        
+        #c360-modal-body .c360-grid-2col {
+          grid-template-columns: 1fr !important;
+          gap: 10px !important;
+        }
+
+        #c360-modal-body .detail-row {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 2px !important;
+          margin-bottom: 6px !important;
+        }
+
+        #c360-modal-body .detail-label {
+          width: 100% !important;
+          font-size: 10.5px !important;
+        }
+
+        #c360-modal-body .detail-value {
+          font-size: 12.5px !important;
+          padding-left: 2px !important;
+        }
+      }
+
       /* Conditional Cell Heatmap Formatting */
       td.cell-heat-zero { background-color: rgba(239, 68, 68, 0.15) !important; color: #b91c1c !important; font-weight: 700; }
       td.cell-heat-high { background-color: rgba(16, 185, 129, 0.15) !important; color: #15803d !important; font-weight: 700; }
@@ -1952,6 +2035,72 @@ table.data-grid {
       body.dark-mode .search-box-wrapper input { background: #262c38 !important; color: #e2e8f0 !important; border-color: #3e4656 !important; }
       body.dark-mode .search-box-wrapper input::placeholder { color: #94a3b8 !important; }
 
+      /* 🌙 MASTER DARK MODE OVERRIDE FIX FOR INLINE STYLES */
+      body.dark-mode div[style*="background:#ffffff"],
+      body.dark-mode div[style*="background: #ffffff"],
+      body.dark-mode div[style*="background:white"],
+      body.dark-mode div[style*="background: white"],
+      body.dark-mode div[style*="background:#f8fafc"],
+      body.dark-mode div[style*="background: #f8fafc"] {
+        background: var(--card-bg) !important;
+        border-color: var(--border) !important;
+        color: var(--text-main) !important;
+      }
+
+      body.dark-mode span[style*="color: #1e293b"],
+      body.dark-mode span[style*="color:#1e293b"],
+      body.dark-mode div[style*="color: #1e293b"],
+      body.dark-mode div[style*="color:#1e293b"],
+      body.dark-mode span[style*="color: #0f172a"],
+      body.dark-mode span[style*="color:#0f172a"],
+      body.dark-mode div[style*="color: #0f172a"],
+      body.dark-mode div[style*="color:#0f172a"] {
+        color: var(--text-main) !important;
+      }
+
+      /* Modals Body & Form Fields */
+      body.dark-mode input[type="text"],
+      body.dark-mode input[type="password"],
+      body.dark-mode input[type="number"],
+      body.dark-mode input[type="tel"],
+      body.dark-mode select {
+        background: #262c38 !important;
+        color: #e2e8f0 !important;
+        border-color: #3e4656 !important;
+      }
+
+      /* Header Popups & Filter Checklists */
+      body.dark-mode .header-filter-popup div[style*="background:#ffffff"],
+      body.dark-mode .header-filter-popup div[style*="background: #ffffff"],
+      body.dark-mode .header-filter-popup div[style*="background:#f8f9fa"],
+      body.dark-mode .header-filter-popup div[style*="background: #f8f9fa"],
+      body.dark-mode .header-filter-popup div[style*="background:#f1f5f9"] {
+        background: #1e2430 !important;
+        color: #e2e8f0 !important;
+        border-color: #334155 !important;
+      }
+
+      /* Modal Inner Boxes (Data Matcher, Pendency, Bulk) */
+      body.dark-mode #primaryColsList,
+      body.dark-mode #secondaryColsList,
+      body.dark-mode #custom-cols-checkbox-container {
+        background: #161920 !important;
+        border-color: #2d323f !important;
+        color: #e2e8f0 !important;
+      }
+
+      body.dark-mode #primaryColsList span,
+      body.dark-mode #secondaryColsList span {
+        color: #94a3b8 !important;
+      }
+
+      /* Floating Toast High Visibility */
+      body.dark-mode #global-copy-toast {
+        background: #0f172a !important;
+        border: 1.5px solid #3b82f6 !important;
+        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35) !important;
+      }
+
     </style>
   </head>
   <body>
@@ -2356,7 +2505,7 @@ table.data-grid {
             </div>
 
             <!-- 3. Master Data (Soft Sky Blue) -->
-            <div class="hub-card" style="border-left: 3px solid #93c5fd; background: linear-gradient(180deg, rgba(239,246,255,0.6) 0%, var(--card-bg) 100%);" onclick="clearAllGlobalFilters(); selectReport({ id: 'rpt_all_consumers', name: 'Master Data (All Consumers Base)', conditions: '', columns: 'ALL' }, null, '#1a73e8');">
+<div class="hub-card" style="border-left: 3px solid #93c5fd; background: linear-gradient(180deg, rgba(239,246,255,0.6) 0%, var(--card-bg) 100%);" onclick="openMasterDataInstantly();">
               <span class="hub-card-badge" style="background: #dbeafe; color: #1d4ed8;">Base</span>
               <div class="hub-card-icon" style="background: #dbeafe; color: #3b82f6;">
                 <i class="fa-solid fa-database"></i>
@@ -3199,7 +3348,7 @@ table.data-grid {
 
     <script>
       // 🟢 Google Apps Script का डिप्लॉयड Web App URL यहाँ पेस्ट करें
-      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx6zKIagPsMO5Ym084Y0SyhuJ5qgV6GWUDlpDamAAQ34Y0Ad_XeSScmmLpcDMoWoerdaA/exec";
+      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzJ5KUUB0KSRmMr-ZEbNJR-g_P6ioTmYqRwH8KfyB3ifSqMI88ybms-sx67btzN62LqKA/exec";
 
       // 🟢 Missing Helper 1: Auto-Fit Columns Helper for all Excel Sheets
       function autoFitColumns(ws, dataArray) {
@@ -3688,16 +3837,18 @@ var selectedDivisions = [];
       document.addEventListener("visibilitychange", function() {
         if (document.hidden) {
           isPageVisible = false;
-          // State persist karein
           try {
-            if (activeReportMeta && activeReportMeta.id) {
-              sessionStorage.setItem("RMS_LAST_ACTIVE_RPT_ID", activeReportMeta.id);
-            }
+            // Screen state ko localStorage me daalenge taaki 5 min baad RAM kill hone par bhi bache
+            var currentUIState = {
+              cat: currentActiveHubCategory || null,
+              rptId: activeReportMeta ? activeReportMeta.id : null,
+              time: Date.now()
+            };
+            localStorage.setItem("RMS_APP_PERSIST_STATE", JSON.stringify(currentUIState));
           } catch(e) {}
         } else {
           isPageVisible = true;
-          // Tab me wapas aane par screen auto-refresh / reload na ho, sirf state restore ho
-          console.log("Tab returned to focus. Preventing unnecessary hard reload.");
+          console.log("Tab returned to focus.");
         }
       });
 
@@ -3761,10 +3912,21 @@ var selectedDivisions = [];
                 buildPivotRowLabelsMultiPanel();
                 renderSidebarMenus();
 
-                // 🟢 Refresh hone par hamesha Main Dashboard Hub Home hi khulega
-                try { sessionStorage.removeItem("RMS_LAST_ACTIVE_RPT_ID"); } catch(e) {}
+                // 🟢 Refresh hone par hamesha sirf Home Hub hi khulega
+                try { 
+                  localStorage.removeItem("RMS_APP_PERSIST_STATE"); 
+                  sessionStorage.removeItem("RMS_LAST_ACTIVE_RPT_ID");
+                } catch(e) {}
+
                 var initTopCtrl = document.getElementById('main-top-control-wrapper');
                 if (initTopCtrl) initTopCtrl.style.setProperty('display', 'none', 'important');
+
+                var tableZone = document.getElementById('table-zone');
+                if (tableZone) tableZone.style.setProperty('display', 'none', 'important');
+
+                var pivotZone = document.getElementById('pivot-page-zone');
+                if (pivotZone) pivotZone.style.setProperty('display', 'none', 'important');
+
                 returnToHubHome();
                 
                 var timeBox = document.getElementById('update-timestamp-box');
@@ -4085,6 +4247,11 @@ var selectedDivisions = [];
             packet.reports = cachedReportsConfig;
             packet.allSheetHeaders = originalSheetHeadersList;
 
+            // 🟢 Data Download hote samay Google Sheet se Apps bhi sync karke Cache me save karein
+            if (typeof fetchExternalAppsFromSheet === "function") {
+              fetchExternalAppsFromSheet();
+            }
+
             storeFastIndexedDB(packet, timeStr).catch(function(e) { console.log("IndexedDB Store Error:", e); });
 
             buildMultiSelectPanels(packet.filters);
@@ -4118,13 +4285,14 @@ var selectedDivisions = [];
 
             if (showLog) pushSyncLog('Rebuilding summary caches...', 'info', 3);
 
-            if(activeReportMeta) {
-              var currentId = activeReportMeta.id;
-              var updatedMeta = cachedReportsConfig.find(function(r){ return r.id === currentId; });
-              if(updatedMeta) activeReportMeta = updatedMeta;
-              if (showLog) pushSyncLog('Re-applying active report: ' + (activeReportMeta.name || '-'), 'info');
-              processClientFilterQuery();
-            }
+            // 🟢 Data refresh ke baad screen hamesha Home Hub par reset rahegi
+            activeReportMeta = null;
+            currentActiveHubCategory = null;
+            try { 
+              localStorage.removeItem("RMS_APP_PERSIST_STATE"); 
+              sessionStorage.removeItem("RMS_LAST_ACTIVE_RPT_ID");
+            } catch(e) {}
+            returnToHubHome();
 
             if (showLog) {
               pushSyncLog('Rebuilding sidebar menus & filter panels...', 'info', 3);
@@ -4443,6 +4611,75 @@ var selectedDivisions = [];
       }
 
       
+
+      // 🟢 Master Data ko turant bina kisi delay ke render karne ka fast engine
+      function openMasterDataInstantly() {
+        if (!cachedDatabase || cachedDatabase.length === 0) {
+          alert("डेटाबेस अभी लोड हो रहा है, कृपया प्रतीक्षा करें...");
+          return;
+        }
+
+        // 1. Home Grid turant hide karein aur Table Zone turant show karein
+        var homeZone = document.getElementById('home-view-zone');
+        var subHub = document.getElementById('hub-sub-view');
+        var mainHub = document.getElementById('hub-main-view');
+        if (homeZone) homeZone.style.display = 'none';
+        if (subHub) subHub.style.display = 'none';
+        if (mainHub) mainHub.style.display = 'none';
+
+        var topCtrlWrapper = document.getElementById('main-top-control-wrapper');
+        if (topCtrlWrapper) topCtrlWrapper.style.setProperty('display', 'flex', 'important');
+        var filtersPanel = document.getElementById('filters-panel-wrapper');
+        if (filtersPanel) filtersPanel.style.display = 'flex';
+        var tableZone = document.getElementById('table-zone');
+        if (tableZone) tableZone.style.setProperty('display', 'flex', 'important');
+
+        // 2. Title aur Badge turant set karein
+        var titleHeader = document.getElementById('active-report-title');
+        if (titleHeader) {
+          titleHeader.innerText = "Master Data (All Consumers Base)";
+          titleHeader.style.color = "#1a73e8";
+        }
+        var counterBadge = document.getElementById('report-live-counter');
+        if (counterBadge) {
+          counterBadge.innerText = "Total: " + cachedDatabase.length;
+          counterBadge.style.background = "#1a73e8";
+        }
+
+        // 3. Meta & Global Filters Reset (Lightweight)
+        currentActiveHubCategory = null;
+        history.pushState({ view: 'report', rptId: 'rpt_all_consumers', cat: null }, '');
+        activeReportMeta = { id: 'rpt_all_consumers', name: 'Master Data (All Consumers Base)', conditions: '', columns: 'ALL' };
+        
+        var sInp = document.getElementById('live-search-input');
+        if (sInp) sInp.value = '';
+        selectedDivisions = [];
+        selectedSubDivisions = [];
+        selectedConsumerTypes = [];
+        selectedReaders = [];
+        selectedTypes = [];
+        selectedGroups = [];
+
+        // 4. Zero-Delay Direct Slice
+        clientRenderedRows = cachedDatabase.slice();
+        window.rawMasterReportBaseRows = clientRenderedRows;
+        currentPageNumber = 1;
+
+        var configCols = [];
+        if (originalSheetHeadersList && originalSheetHeadersList.length > 0) {
+          configCols = originalSheetHeadersList.filter(function(c) {
+            var norm = String(c || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+            return norm !== "SHEETROW" && !String(c).trim().startsWith("_");
+          });
+        } else {
+          configCols = Object.keys(cachedDatabase[0] || {}).filter(function(k){ 
+            var norm = String(k || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+            return norm !== "SHEETROW" && !k.startsWith("_"); 
+          });
+        }
+
+        renderClientTable(configCols);
+      }
 
       function selectReport(rpt, element, borderCol, isBackNavigation) {
         if (!rpt) return;
@@ -6502,49 +6739,49 @@ var selectedDivisions = [];
 
         var html = `
           <!-- SECTION 1: CONSUMER & CONNECTION DETAILS -->
-          <div style="background:white; border-radius:10px; border:1px solid #e2e8f0; padding:14px 18px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-            <div style="font-size:12px; font-weight:800; color:#1e293b; border-bottom:2px solid #2563eb; padding-bottom:5px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:800; border-bottom:2px solid #2563eb; padding-bottom:6px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-user-tag text-primary"></i> 1. Consumer & Connection Identity
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px 16px;">
-              <div><span class="detail-label">Account No:</span> <span class="highlight-box font-mono" style="font-weight:800; color:#1d4ed8;">${accNo}</span></div>
-              <div><span class="detail-label">Consumer Name:</span> <span class="detail-value text-primary" style="font-weight:700;">${conName}</span></div>
-              <div><span class="detail-label">Connection No:</span> <span class="detail-value font-mono">${getV(["CONNECTION NUMBER", "CONNECTION NO"])}</span></div>
-              <div><span class="detail-label">Division:</span> <span class="detail-value">${divName}</span></div>
-              <div><span class="detail-label">Sub Division:</span> <span class="detail-value">${getV(["SUB DIVISION NAME", "SUBDIVISION"])}</span></div>
-              <div><span class="detail-label">Billing Cycle:</span> <span class="detail-value font-mono">${getV(["BILLING CYCLE", "BILL CYCLE NAME"])}</span></div>
-              <div><span class="detail-label">Consumer Type:</span> <span class="badge ${getV(["CONSUMER TYPE"]).toUpperCase().includes('GOVT') ? 'bg-primary' : 'bg-secondary'}" style="font-weight:700;">${getV(["CONSUMER TYPE"])}</span></div>
-              <div><span class="detail-label">Consumer Category:</span> <span class="detail-value font-mono">${getV(["CONSUMER CATOGARY", "CONSUMER CATEGORY", "TARIFF"])}</span></div>
-              <div><span class="detail-label">ST / Agency Status:</span> <span class="detail-value">${getV(["ST"])} / ${getV(["AGENCY-STATUS", "AGENCY CONSUMER STATUS"])}</span></div>
-              <div><span class="detail-label">Mobile Number:</span> <span class="detail-value font-mono">${getV(["Master Mobile Number", "MASTER MOBILE NUMBER", "PHONE"])}</span></div>
-              <div><span class="detail-label">Substation Name:</span> <span class="detail-value">${toProp(getV(["MASTER-SUBSTATION NAME", "SUBSTATION"]))}</span></div>
-              <div><span class="detail-label">Feeder Name:</span> <span class="detail-value">${toProp(getV(["MASTER-FEEDER-NAME", "FEEDER"]))}</span></div>
-              <div style="grid-column: 1 / -1;"><span class="detail-label">Complete Address:</span> <span class="detail-value">${toProp(getV(["ADDRESS", "COMPLETE ADRESS"]))}</span></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 16px;">
+              <div class="detail-row"><span class="detail-label">Account No:</span> <span class="detail-value font-mono" style="color:#2563eb !important; font-weight:800;">${accNo}</span></div>
+              <div class="detail-row"><span class="detail-label">Consumer Name:</span> <span class="detail-value" style="font-weight:800;">${conName}</span></div>
+              <div class="detail-row"><span class="detail-label">Connection No:</span> <span class="detail-value font-mono">${getV(["CONNECTION NUMBER", "CONNECTION NO"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Division:</span> <span class="detail-value">${divName}</span></div>
+              <div class="detail-row"><span class="detail-label">Sub Division:</span> <span class="detail-value">${getV(["SUB DIVISION NAME", "SUBDIVISION"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Billing Cycle:</span> <span class="detail-value font-mono">${getV(["BILLING CYCLE", "BILL CYCLE NAME"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Consumer Type:</span> <span class="badge ${getV(["CONSUMER TYPE"]).toUpperCase().includes('GOVT') ? 'bg-primary' : 'bg-secondary'}" style="font-weight:700;">${getV(["CONSUMER TYPE"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Consumer Category:</span> <span class="detail-value font-mono">${getV(["CONSUMER CATOGARY", "CONSUMER CATEGORY", "TARIFF"])}</span></div>
+              <div class="detail-row"><span class="detail-label">ST / Agency Status:</span> <span class="detail-value">${getV(["ST"])} / ${getV(["AGENCY-STATUS", "AGENCY CONSUMER STATUS"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Mobile Number:</span> <span class="detail-value font-mono" style="color:#0ea5e9 !important;">${getV(["Master Mobile Number", "MASTER MOBILE NUMBER", "PHONE"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Substation Name:</span> <span class="detail-value">${toProp(getV(["MASTER-SUBSTATION NAME", "SUBSTATION"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Feeder Name:</span> <span class="detail-value">${toProp(getV(["MASTER-FEEDER-NAME", "FEEDER"]))}</span></div>
+              <div class="detail-row" style="grid-column: 1 / -1;"><span class="detail-label">Complete Address:</span> <span class="detail-value">${toProp(getV(["ADDRESS", "COMPLETE ADRESS"]))}</span></div>
             </div>
           </div>
 
           <!-- SECTION 2: LOAD & METER RATIO DETAILS -->
-          <div style="background:white; border-radius:10px; border:1px solid #e2e8f0; padding:14px 18px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-            <div style="font-size:12px; font-weight:800; color:#1e293b; border-bottom:2px solid #059669; padding-bottom:5px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:800; border-bottom:2px solid #059669; padding-bottom:6px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-bolt text-success"></i> 2. Contracted Load & Meter Multiplying Factors (MF)
             </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px 16px;">
-              <div><span class="detail-label">Contracted Load:</span> <span class="detail-value text-success font-mono" style="font-weight:800;">${getV(["LOAD IN KW", "LOAD"])} ${getV(["LOADUNIT", "UNIT"], "KW")}</span></div>
-              <div><span class="detail-label">Load Group:</span> <span class="detail-value">${getV(["LOAD GROUP (5-10-50)", "LOAD GROUP"])}</span></div>
-              <div><span class="detail-label">Main Meter MF:</span> <span class="detail-value font-mono">${getV(["MAIN METER MF", "METER MF"], "1.0000")}</span></div>
-              <div><span class="detail-label">Pole Meter MF:</span> <span class="detail-value font-mono">${getV(["POLE METER MF (SAI PORTAL)", "POLE METER MF"], "1.0000")}</span></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 16px;">
+              <div class="detail-row"><span class="detail-label">Contracted Load:</span> <span class="detail-value font-mono" style="color:#10b981 !important; font-weight:800;">${getV(["LOAD IN KW", "LOAD"])} ${getV(["LOADUNIT", "UNIT"], "KW")}</span></div>
+              <div class="detail-row"><span class="detail-label">Load Group:</span> <span class="detail-value font-mono">${getV(["LOAD GROUP (5-10-50)", "LOAD GROUP"])}</span></div>
+              <div class="detail-row"><span class="detail-label">Main Meter MF:</span> <span class="detail-value font-mono">${getV(["MAIN METER MF", "METER MF"], "1.0000")}</span></div>
+              <div class="detail-row"><span class="detail-label">Pole Meter MF:</span> <span class="detail-value font-mono">${getV(["POLE METER MF (SAI PORTAL)", "POLE METER MF"], "1.0000")}</span></div>
             </div>
           </div>
 
           <!-- SECTION 3: SITE REMARKS AND READING -->
-          <div style="background:white; border-radius:10px; border:1px solid #e2e8f0; padding:14px 18px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
-            <div style="font-size:12px; font-weight:800; color:#1e293b; border-bottom:2px solid #3b82f6; padding-bottom:5px; margin-bottom:12px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:800; border-bottom:2px solid #3b82f6; padding-bottom:6px; margin-bottom:12px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-gauge-high text-primary"></i> 3. Site Remarks And Reading
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="c360-grid-2col" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               
               <!-- Main Meter Box -->
-              <div style="background:#f8fafc; border-radius:10px; border:1.5px solid #cbd5e1; padding:12px 14px; box-shadow:0 2px 5px rgba(0,0,0,0.02);">
+              <div class="c360-subcard" style="border-radius:10px; padding:12px 14px;">
                 <div style="font-size:12px; font-weight:800; color:#1e40af; border-bottom:1.5px solid #bfdbfe; padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                   <span><i class="fa-solid fa-gauge text-primary me-1"></i> MAIN METER STATUS</span>
                   <span class="badge ${getV(["IS MRI AVAILABLE (MAIN METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-danger'}" style="padding: 3px 8px; font-size: 10.5px; font-weight: 700;">MRI: ${getV(["IS MRI AVAILABLE (MAIN METER)"])}</span>
@@ -6567,7 +6804,7 @@ var selectedDivisions = [];
               </div>
 
               <!-- Pole Meter Box -->
-              <div style="background:#f8fafc; border-radius:10px; border:1.5px solid #cbd5e1; padding:12px 14px; box-shadow:0 2px 5px rgba(0,0,0,0.02);">
+              <div class="c360-subcard" style="border-radius:10px; padding:12px 14px;">
                 <div style="font-size:12px; font-weight:800; color:#047857; border-bottom:1.5px solid #a7f3d0; padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                   <span><i class="fa-solid fa-tower-cell text-success me-1"></i> POLE METER STATUS & RDG READINGS</span>
                   <span class="badge ${getV(["IS MRI AVAILABLE (POLE METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-secondary'}" style="padding: 3px 8px; font-size: 10.5px; font-weight: 700;">MRI: ${getV(["IS MRI AVAILABLE (POLE METER)"])}</span>
@@ -6593,7 +6830,7 @@ var selectedDivisions = [];
           </div>
 
           <!-- SECTION 4: BILLING EXECUTION DETAILS -->
-          <div style="background:white; border-radius:10px; border:1px solid #e2e8f0; padding:14px 18px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
             <div style="font-size:12px; font-weight:800; color:#1e293b; border-bottom:2px solid #d97706; padding-bottom:5px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-file-invoice-dollar text-warning"></i> 4. Billing Execution Details
             </div>
@@ -6658,7 +6895,7 @@ var selectedDivisions = [];
           </div>
 
           <!-- SECTION 5: METER READERS DETAILS -->
-          <div style="background:white; border-radius:10px; border:1px solid #e2e8f0; padding:14px 18px; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+          <div class="c360-card" style="border-radius:10px; padding:14px 16px;">
             <div style="font-size:12px; font-weight:800; color:#1e293b; border-bottom:2px solid #8b5cf6; padding-bottom:5px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
               <i class="fa-solid fa-user-clock text-primary"></i> 5. Meter Readers Details
             </div>
@@ -13059,29 +13296,36 @@ function downloadTestDistSummaryPDF() {
 
 var EXTERNAL_APPS_STORE_KEY = "rms_external_apps_v1";
 
-// 🟢 Read all saved external apps from Google Sheet (with LocalStorage cache fallback)
+// 🟢 1. Fast Cache Read: Sirf local cache se turant bina kisi delay ke dega
 function getExternalAppsList() {
   return new Promise(function(resolve) {
-    fetch(APPS_SCRIPT_WEBAPP_URL + "?action=getExternalApps&_t=" + new Date().getTime())
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        if (data && data.success && Array.isArray(data.apps)) {
-          try { localStorage.setItem(EXTERNAL_APPS_STORE_KEY, JSON.stringify(data.apps)); } catch(e) {}
-          resolve(data.apps);
-        } else {
-          try {
-            var ls = localStorage.getItem(EXTERNAL_APPS_STORE_KEY);
-            resolve(ls ? JSON.parse(ls) : []);
-          } catch(e) { resolve([]); }
-        }
-      })
-      .catch(function() {
-        try {
-          var ls = localStorage.getItem(EXTERNAL_APPS_STORE_KEY);
-          resolve(ls ? JSON.parse(ls) : []);
-        } catch(e) { resolve([]); }
-      });
+    try {
+      var ls = localStorage.getItem(EXTERNAL_APPS_STORE_KEY);
+      resolve(ls ? JSON.parse(ls) : []);
+    } catch(e) {
+      resolve([]);
+    }
   });
+}
+
+// 🟢 2. Server Sync: Sirf Data Refresh / Download ke waqt Google Sheet se naye apps fetch karega
+function fetchExternalAppsFromSheet() {
+  return fetch(APPS_SCRIPT_WEBAPP_URL + "?action=getExternalApps&_t=" + new Date().getTime())
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data && data.success && Array.isArray(data.apps)) {
+        try { 
+          localStorage.setItem(EXTERNAL_APPS_STORE_KEY, JSON.stringify(data.apps)); 
+          console.log("External apps synced to cache from sheet:", data.apps.length);
+        } catch(e) {}
+        return data.apps;
+      }
+      return [];
+    })
+    .catch(function(err) {
+      console.warn("External apps sync skipped or offline:", err);
+      return [];
+    });
 }
 
 // 🟢 Save external apps list to Google Sheet (Sync across ALL devices)
@@ -13481,6 +13725,8 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
         history.go(-2);
       }
 
+      var lastHomeBackPressTime = 0;
+
       function performStepBackLogic() {
         // 0. Agar Exit Confirmation Modal khula hai toh use band karein
         var exitModal = document.getElementById('app-exit-confirm-modal');
@@ -13538,10 +13784,15 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
           return;
         }
 
-        // 6. 🟢 AGAR ALREADY MAIN HOME / DASHBOARD PAR HAIN -> EXIT CONFIRMATION DIKHAYEIN
+        // 6. 🟢 AGAR ALREADY MAIN HOME / DASHBOARD PAR HAIN -> TRAP HISTORY & SHOW MODAL
         var homeZone = document.getElementById('home-view-zone');
         var mainHub = document.getElementById('hub-main-view');
         if (homeZone && homeZone.style.display !== 'none' && mainHub && mainHub.style.display !== 'none') {
+          // History trap lagayein taaki browser app se seedha bahar na feke
+          try {
+            history.pushState({ view: 'home' }, '');
+          } catch(err) {}
+          
           showAppExitConfirmModal();
           return;
         }
@@ -13554,9 +13805,10 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
         performStepBackLogic();
       });
 
-      // Initial home state set karein
+      // Initial home state loop trap set karein
       (function() {
         try {
+          history.pushState({ view: 'home_base' }, '');
           history.pushState({ view: 'home' }, '');
         } catch(err) {}
       })();
@@ -13580,24 +13832,27 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
         subGrid.innerHTML = '';
 
         var items = [];
-                if (catKey === 'tools') {
+        if (catKey === 'tools') {
   subTitle.innerHTML = '<i class="fa-solid fa-screwdriver-wrench"></i> Tools & Utilities';
-  
-  // 🟢 Static (Built-in) Data Utilities
-  items = [
+
+  var toolItems = [
     { title: 'Matching With Data', icon: 'fa-solid fa-code-compare', color: '#0284c7', action: function(e){ openDataMatcherModal(e); } },
     { title: 'Bulk Column Update', icon: 'fa-solid fa-file-pen', color: '#6366f1', action: function(){ openCustomBulkModal(); } },
     { title: 'Pendency For Remark', icon: 'fa-solid fa-file-circle-check', color: '#0284c7', action: function(){ openPendencyFinderModal(); } },
     { title: 'New Consumers Add in Master', icon: 'fa-solid fa-user-plus', color: '#059669', action: function(){ openNewConsumerModal(); } }
   ];
 
-  // 🟢 Cloud-Synced Apps (XML Reader, Daily Uploading aur Naye Apps)
-  getExternalAppsList().then(function(cloudApps) {
-    cloudApps.forEach(function(app) {
-      // Analytics Dashboard samne pehle number par hai, isliye tools me filter rahega
-      if (app.name && app.name.toLowerCase().includes("analytics")) return;
+  // 🟢 Seedhe LocalStorage Cache se apps nikaalein (No network call - Pure 0ms instant)
+  var cachedApps = [];
+  try {
+    var localCachedStr = localStorage.getItem(EXTERNAL_APPS_STORE_KEY);
+    if (localCachedStr) cachedApps = JSON.parse(localCachedStr);
+  } catch(e) {}
 
-      items.push({
+  if (Array.isArray(cachedApps)) {
+    cachedApps.forEach(function(app) {
+      if (app.name && app.name.toLowerCase().includes("analytics")) return;
+      toolItems.push({
         title: app.name,
         icon: app.icon || 'fa-solid fa-globe',
         color: app.color || '#8b5cf6',
@@ -13605,22 +13860,20 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
         action: function(e) { openExternalApp(app.url, app.name, e); }
       });
     });
+  }
 
-    // 🟢 "+ Add New Web App" Tile at end
-    items.push({
-      title: '+ Add New Web App',
-      icon: 'fa-solid fa-circle-plus',
-      color: '#22c55e',
-      isAddTile: true,
-      action: function() { openExternalAppsManager(); }
-    });
-
-    renderHubSubTiles(items, subGrid);
+  toolItems.push({
+    title: '+ Add New Web App',
+    icon: 'fa-solid fa-circle-plus',
+    color: '#22c55e',
+    isAddTile: true,
+    action: function() { openExternalAppsManager(); }
   });
 
-  return; // Important: skip the default render below
+  renderHubSubTiles(toolItems, subGrid);
+  return;
 } else if (catKey === 'reports') {
-          subTitle.innerHTML = '<i class="fa-solid fa-table-list"></i> All Reports (Pre-Feeded + Sheet Config)';
+  subTitle.innerHTML = '<i class="fa-solid fa-table-list"></i> All Reports (Pre-Feeded + Sheet Config)';
 
           // 🟢 Report ke naam ke hisaab se Unique Icon & Color Mapper Engine
           function getUniqueReportIconData(nameStr) {
