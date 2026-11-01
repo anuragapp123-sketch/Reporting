@@ -888,13 +888,12 @@ table.data-grid {
         width: 100%;
       }
 
-      /* 🟢 जब 360° सर्च view खुला हो — सब कुछ navbar के पास चिपका दें */
+      /* 🟢 Clean Fintech 360 Search View */
       #home-view-zone.search-mode-active {
         justify-content: flex-start !important;
         min-height: auto !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-        align-items: stretch !important;   /* 🟢 Full width */
+        padding: 0 0 10px 0 !important;
+        align-items: stretch !important;
       }
       #home-view-zone.search-mode-active #hub-main-view,
       #home-view-zone.search-mode-active #hub-sub-view {
@@ -910,29 +909,11 @@ table.data-grid {
         max-width: 100% !important;
         box-sizing: border-box !important;
       }
-      #home-view-zone.search-mode-active #c360-hub-search-view > .hub-back-btn {
-        margin-top: 0 !important;
-        margin-bottom: 4px !important;
+      #home-view-zone.search-mode-active .hub-back-btn {
+        margin: 0 0 6px 0 !important;
         padding: 6px 14px !important;
         font-size: 11.5px !important;
-        align-self: flex-start !important;   /* 🟢 Back button बायीं तरफ़ */
-      }
-
-      /* 🟢 जब 360° सर्च view खुला हो — सब कुछ navbar के पास चिपका दें */
-      #home-view-zone.search-mode-active {
-        justify-content: flex-start !important;
-        min-height: auto !important;
-        padding-top: 0 !important;
-        padding-bottom: 10px !important;
-        align-items: stretch !important;
-      }
-      #home-view-zone.search-mode-active #c360-hub-search-view {
-        padding-top: 0 !important;
-        margin-top: 0 !important;
-      }
-      #home-view-zone.search-mode-active .hub-back-btn {
-        margin-top: 0 !important;
-        margin-bottom: 6px !important;
+        align-self: flex-start !important;
       }
 
       
@@ -976,10 +957,11 @@ table.data-grid {
         font-weight: 600;
         text-align: center;
       }
+      /* 🟢 FINTECH HUB STYLING & COMPACT RESPONSIVE ENGINE */
       .hub-cards-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(160px, 170px));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 165px));
+        gap: 12px;
         align-items: stretch;
         justify-content: center;
         width: 100%;
@@ -988,20 +970,19 @@ table.data-grid {
       }
       @media (max-width: 1200px) {
         .hub-cards-grid {
-          grid-template-columns: repeat(auto-fit, 155px);
+          grid-template-columns: repeat(auto-fit, 145px);
           justify-content: center;
         }
       }
       @media (max-width: 768px) {
-        /* 🟢 Mobile पर Top Bar absolute न रहे, normal flow में आए */
         #hub-top-info-bar {
           position: static !important;
           display: flex !important;
           flex-direction: column !important;
           align-items: center !important;
-          gap: 6px !important;
-          padding: 0 10px !important;
-          margin-bottom: 10px !important;
+          gap: 4px !important;
+          padding: 0 8px !important;
+          margin-bottom: 8px !important;
           width: 100% !important;
         }
         #hub-top-info-bar > div {
@@ -1009,39 +990,101 @@ table.data-grid {
           text-align: center !important;
           width: 100% !important;
         }
+        /* 📱 Mobile: 2-Column Compact Fintech Grid */
         .hub-cards-grid {
-          grid-template-columns: repeat(2, minmax(140px, 1fr)) !important;
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 8px !important;
           width: 100% !important;
-          max-width: 100% !important;
-          padding: 0 6px;
-          justify-content: center !important;
+          padding: 0 4px !important;
         }
         .hub-greeting-capsule {
           position: static !important;
           margin-bottom: 0 !important;
+          font-size: 11px !important;
+          padding: 3px 10px !important;
         }
-        /* 🟢 Mobile पर Title को ऊपर प्राथमिकता दें, Greeting/Timestamp नीचे आए */
         #hub-top-info-bar > div:nth-child(2) { order: 1; }
         #hub-top-info-bar > div:nth-child(1) { order: 2; }
         #hub-top-info-bar > div:nth-child(3) { order: 3; }
+
+        /* 📱 Mobile Par Icons Chote (Fintech App Style) */
+        .hub-card {
+          min-height: 98px !important;
+          padding: 8px 6px !important;
+          border-radius: 12px !important;
+        }
+        .hub-card-icon {
+          width: 32px !important;
+          height: 32px !important;
+          font-size: 14px !important;
+          border-radius: 9px !important;
+          margin-bottom: 4px !important;
+        }
+        .hub-card-title {
+          font-size: 11px !important;
+          margin-bottom: 2px !important;
+          font-weight: 800 !important;
+        }
+        .hub-card-desc {
+          font-size: 8.5px !important;
+          line-height: 1.15 !important;
+        }
+        .hub-card-badge {
+          font-size: 8px !important;
+          padding: 1px 5px !important;
+          top: 5px !important;
+          right: 5px !important;
+        }
+
+        /* 📱 Sub-view Tiles Mobile Par Compact */
+        .hub-subview-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 8px !important;
+        }
+        .hub-sub-tile {
+          min-height: 82px !important;
+          padding: 8px 6px !important;
+          border-radius: 12px !important;
+          gap: 4px !important;
+        }
+        .hub-sub-tile .sub-tile-icon-box {
+          width: 32px !important;
+          height: 32px !important;
+          font-size: 14px !important;
+          border-radius: 8px !important;
+          margin-bottom: 2px !important;
+        }
+        .hub-sub-tile .sub-tile-label {
+          font-size: 10.5px !important;
+          line-height: 1.2 !important;
+        }
       }
+
+      /* 🟢 Fintech Sleek Card Style */
       .hub-card {
         background: var(--card-bg);
-        border: 1.5px solid var(--border);
-        border-radius: 16px;
-        padding: 14px 10px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        border-radius: 14px;
+        padding: 12px 10px;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
         cursor: pointer;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
         position: relative;
-        min-height: 145px;
+        min-height: 128px;
         justify-content: center;
         overflow: hidden;
         -webkit-tap-highlight-color: transparent;
+      }
+      .hub-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
+      }
+      .hub-card:active {
+        transform: scale(0.97);
       }
       .hub-card::before {
         content: '';
@@ -1071,15 +1114,16 @@ table.data-grid {
         background: linear-gradient(135deg, rgba(26,115,232,0.15), rgba(26,115,232,0.05));
       }
       .hub-card-icon {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
-        margin-bottom: 8px;
-        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 17px;
+        margin-bottom: 6px;
+        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.04);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .hub-card:hover .hub-card-icon {
         transform: scale(1.08) rotate(-3deg);
@@ -1210,16 +1254,16 @@ table.data-grid {
         background: linear-gradient(135deg, rgba(26,115,232,0.18), rgba(26,115,232,0.06));
       }
       .hub-sub-tile .sub-tile-icon-box {
-        width: 54px;
-        height: 54px;
-        border-radius: 16px;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 26px; /* 🟢 Bada aur clear icon */
-        margin-bottom: 6px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 17px;
+        margin-bottom: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .hub-sub-tile:hover .sub-tile-icon-box {
         transform: scale(1.12) rotate(-4deg);
@@ -6761,73 +6805,168 @@ var selectedDivisions = [];
           </div>
 
           <!-- SECTION 2: LOAD & METER RATIO DETAILS -->
-          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:800; border-bottom:2px solid #059669; padding-bottom:6px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
-              <i class="fa-solid fa-bolt text-success"></i> 2. Contracted Load & Meter Multiplying Factors (MF)
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 16px;">
-              <div class="detail-row"><span class="detail-label">Contracted Load:</span> <span class="detail-value font-mono" style="color:#10b981 !important; font-weight:800;">${getV(["LOAD IN KW", "LOAD"])} ${getV(["LOADUNIT", "UNIT"], "KW")}</span></div>
-              <div class="detail-row"><span class="detail-label">Load Group:</span> <span class="detail-value font-mono">${getV(["LOAD GROUP (5-10-50)", "LOAD GROUP"])}</span></div>
-              <div class="detail-row"><span class="detail-label">Main Meter MF:</span> <span class="detail-value font-mono">${getV(["MAIN METER MF", "METER MF"], "1.0000")}</span></div>
-              <div class="detail-row"><span class="detail-label">Pole Meter MF:</span> <span class="detail-value font-mono">${getV(["POLE METER MF (SAI PORTAL)", "POLE METER MF"], "1.0000")}</span></div>
-            </div>
+        <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:800; border-bottom:2px solid #059669; padding-bottom:6px; margin-bottom:10px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
+            <i class="fa-solid fa-bolt text-success"></i> 2. Contracted Load & Meter Multiplying Factors (MF)
           </div>
-
-          <!-- SECTION 3: SITE REMARKS AND READING -->
-          <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
-            <div style="font-size:12px; font-weight:800; border-bottom:2px solid #3b82f6; padding-bottom:6px; margin-bottom:12px; text-transform:uppercase; display:flex; align-items:center; gap:6px;">
-              <i class="fa-solid fa-gauge-high text-primary"></i> 3. Site Remarks And Reading
-            </div>
-            <div class="c360-grid-2col" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              
-              <!-- Main Meter Box -->
-              <div class="c360-subcard" style="border-radius:10px; padding:12px 14px;">
-                <div style="font-size:12px; font-weight:800; color:#1e40af; border-bottom:1.5px solid #bfdbfe; padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-                  <span><i class="fa-solid fa-gauge text-primary me-1"></i> MAIN METER STATUS</span>
-                  <span class="badge ${getV(["IS MRI AVAILABLE (MAIN METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-danger'}" style="padding: 3px 8px; font-size: 10.5px; font-weight: 700;">MRI: ${getV(["IS MRI AVAILABLE (MAIN METER)"])}</span>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:5px; font-size:11.5px;">
-                  <div><span class="detail-label" style="width:130px;">Billed Meter No:</span> <span class="detail-value font-mono">${getV(["BILLED METER NUMBER", "MASTER METER NUMBER"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Master Meter Make:</span> <span class="detail-value">${getV(["MASTER METER MAKE"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Site Main Meter No:</span> <span class="detail-value font-mono" style="font-weight:700; color:#0f172a;">${getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Site Main Meter Make:</span> <span class="detail-value">${getV(["LAST MONTH FINAL MM MAKE", "FINAL VISITED MAIN METER MAKE"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Exception Type:</span> <span class="detail-value text-danger font-mono" style="font-weight:700;">${getV(["EXCEPTION TYPE (MAIN METER)"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Site Observation:</span> <span class="detail-value">${getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"])}</span></div>
-                  <div style="margin-top:4px; padding-top:6px; border-top:1px dashed #cbd5e1; font-weight:bold; color:#1e40af;">
-                    ⚡ MRI Readings (Main):<br>
-                    <span style="font-size:11px; font-weight:600; color:#334155;">
-                      kWh: <b class="font-mono">${getV(["MRI KWH", "MRIKWH"], "0.0")}</b> | kVAh: <b class="font-mono">${getV(["MRI KVAH", "MRIKVAH"], "0.0")}</b><br>
-                      MD (kW): <b class="font-mono">${getV(["MRI MD KW", "MRI KW UHI"], "0.0")}</b> | MD (kVA): <b class="font-mono">${getV(["MRI MD KVA", "MRI KVA UHI"], "0.0")}</b>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Pole Meter Box -->
-              <div class="c360-subcard" style="border-radius:10px; padding:12px 14px;">
-                <div style="font-size:12px; font-weight:800; color:#047857; border-bottom:1.5px solid #a7f3d0; padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-                  <span><i class="fa-solid fa-tower-cell text-success me-1"></i> POLE METER STATUS & RDG READINGS</span>
-                  <span class="badge ${getV(["IS MRI AVAILABLE (POLE METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-secondary'}" style="padding: 3px 8px; font-size: 10.5px; font-weight: 700;">MRI: ${getV(["IS MRI AVAILABLE (POLE METER)"])}</span>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:5px; font-size:11.5px;">
-                  <div><span class="detail-label" style="width:130px;">Site Pole Meter No:</span> <span class="detail-value font-mono" style="font-weight:700; color:#0f172a;">${getV(["LAST MONTH FINAL PM NO.", "FINAL VISITED POLE METER NO."])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Site Pole Make:</span> <span class="detail-value">${getV(["LAST MONTH FINAL PM MAKE", "FINAL VISITED POLE METER MAKE"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Exception Type:</span> <span class="detail-value text-danger font-mono" style="font-weight:700;">${getV(["EXCEPTION TYPE (POLE METER)"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Site Observation:</span> <span class="detail-value">${getV(["FINAL_POLE_METER_SITE_REMARK", "SITE REMARK (POLE)"])}</span></div>
-                  <div><span class="detail-label" style="width:130px;">Field Remark:</span> <span class="detail-value">${getV(["REMARK"])}</span></div>
-                  
-                  <div style="margin-top:4px; padding-top:6px; border-top:1px dashed #cbd5e1; font-weight:bold; color:#065f46;">
-                    🪜 Pole Meter Readings (RDG Sheet):<br>
-                    <span style="font-size:11px; font-weight:600; color:#334155;">
-                      kWh: <b class="font-mono">${poleRdgs.kwh}</b> | kVAh: <b class="font-mono">${poleRdgs.kvah}</b><br>
-                      MD (kW): <b class="font-mono">${poleRdgs.kw}</b> | MD (kVA): <b class="font-mono">${poleRdgs.kva}</b>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px 16px;">
+            <div class="detail-row"><span class="detail-label">Contracted Load:</span> <span class="detail-value font-mono" style="color:#10b981 !important; font-weight:800;">${getV(["LOAD IN KW", "LOAD"])} ${getV(["LOADUNIT", "UNIT"], "KW")}</span></div>
+            <div class="detail-row"><span class="detail-label">Load Group:</span> <span class="detail-value font-mono">${getV(["LOAD GROUP (5-10-50)", "LOAD GROUP"])}</span></div>
+            <div class="detail-row"><span class="detail-label">Main Meter MF:</span> <span class="detail-value font-mono">${getV(["MAIN METER MF", "METER MF"], "1.0000")}</span></div>
+            <div class="detail-row"><span class="detail-label">Pole Meter MF:</span> <span class="detail-value font-mono">${getV(["POLE METER MF (SAI PORTAL)", "POLE METER MF"], "1.0000")}</span></div>
           </div>
+        </div>
+
+        <!-- 🟢 2. SMART ANOMALY & RISK AUDIT PANEL -->
+        ${(function() {
+          var auditAlerts = [];
+          var rawLoadVal = parseFloat(String(getV(["LOAD IN KW", "LOAD", "LOAD_KW"])).replace(/[^0-9.-]/g, '')) || 0;
+          
+          var bMtrClean = String(getV(["BILLED METER NUMBER", "MASTER METER NUMBER"])).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+          var siteMtrClean = String(getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"])).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+          
+          // A. Meter Number Mismatch Audit
+          if (bMtrClean && siteMtrClean && bMtrClean !== siteMtrClean && !["NOMTR", "0", "BLANK"].includes(siteMtrClean)) {
+            auditAlerts.push({
+              type: "danger",
+              icon: "fa-triangle-exclamation",
+              title: "Meter Number Mismatch",
+              desc: `Billed (${bMtrClean}) ≠ Visited Site Meter (${siteMtrClean})`
+            });
+          }
+
+          // B. MD Overload Risk Audit
+          var mdKwVal = parseFloat(String(getV(["MRI MD KW", "MRI KW UHI", "KW_H2"], "0")).replace(/[^0-9.-]/g, '')) || 0;
+          if (rawLoadVal > 0 && mdKwVal > rawLoadVal) {
+            var diff = (mdKwVal - rawLoadVal).toFixed(2);
+            auditAlerts.push({
+              type: "warning",
+              icon: "fa-bolt-lightning",
+              title: "MD Overload Detected",
+              desc: `MD (${mdKwVal} kW) संविदा भार (${rawLoadVal} kW) से +${diff} kW अधिक है`
+            });
+          }
+
+          // C. Zero Consumption Anomaly on MRI Done
+          var isMainMriCheck = String(getV(["IS MRI AVAILABLE (MAIN METER)"])).trim().toUpperCase() === "TRUE";
+          var kwhVal = parseFloat(String(getV(["MRI KWH", "MRIKWH", "KWH_H1"], "0")).replace(/[^0-9.-]/g, '')) || 0;
+          if (isMainMriCheck && rawLoadVal >= 5 && kwhVal === 0) {
+            auditAlerts.push({
+              type: "danger",
+              icon: "fa-circle-xmark",
+              title: "Zero Consumption Flag",
+              desc: `MRI उपलब्ध है लेकिन करंट kWh रीडिंग 0.00 दर्ज है`
+            });
+          }
+
+          // D. RTC Defective Check
+          var mainRemUpper = String(getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"])).toUpperCase();
+          if (mainRemUpper.includes("RTC DEFECTIVE") || mainRemUpper.includes("RTC DEFECT")) {
+            auditAlerts.push({
+              type: "danger",
+              icon: "fa-clock",
+              title: "RTC Defective Flag",
+              desc: "मीटर की आंतरिक घड़ी (RTC) खराब है - बिलिंग रिजेक्ट होने का जोखिम"
+            });
+          }
+
+          if (auditAlerts.length === 0) {
+            return `
+              <div style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(5,150,105,0.02)); border:1.5px solid #a7f3d0; border-radius:10px; padding:8px 14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <i class="fa-solid fa-circle-check" style="color:#059669; font-size:14px;"></i>
+                <span style="font-size:11.5px; font-weight:800; color:#065f46;">ऑडिट स्टेटस: सामान्य (No Risk or Discrepancy Found)</span>
+              </div>
+            `;
+          }
+
+          return `
+            <div style="background:#fff; border:1.5px solid #fca5a5; border-radius:10px; padding:10px 14px; margin-bottom:12px; box-shadow:0 2px 8px rgba(239,68,68,0.08);">
+              <div style="font-size:11.5px; font-weight:900; color:#b91c1c; text-transform:uppercase; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                <i class="fa-solid fa-shield-halved text-danger"></i> Audit & Risk Diagnostics (${auditAlerts.length} Alerts)
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
+                ${auditAlerts.map(a => `
+                  <div style="background:${a.type === 'danger' ? '#fef2f2' : '#fffbeb'}; border-left:3.5px solid ${a.type === 'danger' ? '#ef4444' : '#f59e0b'}; padding:6px 10px; border-radius:4px;">
+                    <div style="font-size:11px; font-weight:800; color:${a.type === 'danger' ? '#991b1b' : '#92400e'}; display:flex; align-items:center; gap:5px;">
+                      <i class="fa-solid ${a.icon}"></i> ${a.title}
+                    </div>
+                    <div style="font-size:10px; font-weight:600; color:#475569; margin-top:1px;">${a.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        })()}
+
+        <!-- 🟢 3. VISUAL SIDE-BY-SIDE METER COMPARISON TABLE (MAIN vs POLE) -->
+        <div class="c360-card" style="border-radius:10px; padding:12px 14px; margin-bottom:12px; overflow-x:auto;">
+          <div style="font-size:12px; font-weight:800; border-bottom:2px solid #3b82f6; padding-bottom:6px; margin-bottom:8px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center;">
+            <span><i class="fa-solid fa-code-compare text-primary me-1"></i> 3. Side-by-Side Meter Comparison (Main vs Pole)</span>
+            <span style="font-size:10px; font-weight:700; color:#64748b;">Direct Inspection View</span>
+          </div>
+          <table style="width:100%; font-size:11px; border-collapse:collapse; text-align:center;">
+            <thead>
+              <tr style="background:#0f172a; color:#ffffff;">
+                <th style="padding:6px 8px; text-align:left; border-radius:6px 0 0 0;">Parameter / Attribute</th>
+                <th style="padding:6px 8px; background:#1e40af; width:44%;">Main Meter</th>
+                <th style="padding:6px 8px; background:#047857; width:44%; border-radius:0 6px 0 0;">Pole Meter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #e2e8f0;">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">Billed / Site Meter No</td>
+                <td style="padding:5px 8px; font-weight:800;" class="font-mono">${getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"])}</td>
+                <td style="padding:5px 8px; font-weight:800;" class="font-mono">${getV(["LAST MONTH FINAL PM NO.", "FINAL VISITED POLE METER NO."])}</td>
+              </tr>
+              <tr style="border-bottom:1px solid #e2e8f0;">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">Meter Make</td>
+                <td style="padding:5px 8px;">${getV(["LAST MONTH FINAL MM MAKE", "FINAL VISITED MAIN METER MAKE"])}</td>
+                <td style="padding:5px 8px;">${getV(["LAST MONTH FINAL PM MAKE", "FINAL VISITED POLE METER MAKE"])}</td>
+              </tr>
+              <tr style="border-bottom:1px solid #e2e8f0;">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">Exception Type</td>
+                <td style="padding:5px 8px; font-weight:800; color:#dc2626;">${getV(["EXCEPTION TYPE (MAIN METER)"])}</td>
+                <td style="padding:5px 8px; font-weight:800; color:#dc2626;">${getV(["EXCEPTION TYPE (POLE METER)"])}</td>
+              </tr>
+              <tr style="border-bottom:1px solid #e2e8f0;">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">Site Observation</td>
+                <td style="padding:5px 8px; font-weight:600;">${getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"])}</td>
+                <td style="padding:5px 8px; font-weight:600;">${getV(["FINAL_POLE_METER_SITE_REMARK", "SITE REMARK (POLE)"])}</td>
+              </tr>
+              <tr style="border-bottom:1px solid #e2e8f0;">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">MRI Status</td>
+                <td style="padding:5px 8px;">
+                  <span class="badge ${getV(["IS MRI AVAILABLE (MAIN METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-danger'}">
+                    ${getV(["IS MRI AVAILABLE (MAIN METER)"])}
+                  </span>
+                </td>
+                <td style="padding:5px 8px;">
+                  <span class="badge ${getV(["IS MRI AVAILABLE (POLE METER)"]).toUpperCase() === 'TRUE' ? 'bg-success' : 'bg-secondary'}">
+                    ${getV(["IS MRI AVAILABLE (POLE METER)"])}
+                  </span>
+                </td>
+              </tr>
+              <tr style="border-bottom:1px solid #e2e8f0; background:rgba(37,99,235,0.03);">
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">kWh / kVAh Readings</td>
+                <td style="padding:5px 8px; font-weight:800;" class="font-mono">
+                  ${getV(["MRI KWH", "MRIKWH"], "0.0")} / ${getV(["MRI KVAH", "MRIKVAH"], "0.0")}
+                </td>
+                <td style="padding:5px 8px; font-weight:800;" class="font-mono">
+                  ${poleRdgs.kwh} / ${poleRdgs.kvah}
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:5px 8px; font-weight:700; text-align:left; color:#64748b; background:#f8fafc;">MD kW / MD kVA</td>
+                <td style="padding:5px 8px; font-weight:800; color:#1e40af;" class="font-mono">
+                  ${getV(["MRI MD KW", "MRI KW UHI"], "0.0")} kW / ${getV(["MRI MD KVA", "MRI KVA UHI"], "0.0")} kVA
+                </td>
+                <td style="padding:5px 8px; font-weight:800; color:#047857;" class="font-mono">
+                  ${poleRdgs.kw} kW / ${poleRdgs.kva} kVA
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
           <!-- SECTION 4: BILLING EXECUTION DETAILS -->
           <div class="c360-card" style="border-radius:10px; padding:14px 16px; margin-bottom:12px;">
@@ -7215,7 +7354,7 @@ var selectedDivisions = [];
         doc.roundedRect(15, curY, 565, s1H, 5, 5, 'FD');
 
         doc.setFontSize(8.2); doc.setFont("helvetica", "bold"); doc.setTextColor(15, 23, 42);
-        doc.text("1. CONSUMER & CONNECTION IDENTITY", 25, curY + 13);
+        doc.text("1. Consumer & Connection Identity", 25, curY + 13);
         doc.setDrawColor(37, 99, 235); doc.setLineWidth(1.2); doc.line(25, curY + 16, 565, curY + 16);
 
         var r1 = curY + 27, r2 = curY + 39, r3 = curY + 51, r4 = curY + 63, r5 = curY + 75;
@@ -7250,7 +7389,7 @@ var selectedDivisions = [];
         doc.roundedRect(15, curY, 565, s2H, 5, 5, 'FD');
 
         doc.setFontSize(8.2); doc.setFont("helvetica", "bold"); doc.setTextColor(15, 23, 42);
-        doc.text("2. CONTRACTED LOAD & METER MULTIPLYING FACTORS (MF)", 25, curY + 13);
+        doc.text("2. Contracted Load & Meter Multiplying Factors (MF)", 25, curY + 13);
         doc.setDrawColor(16, 185, 129); doc.setLineWidth(1.2); doc.line(25, curY + 16, 565, curY + 16);
 
         var rL1 = curY + 28;
@@ -7261,83 +7400,122 @@ var selectedDivisions = [];
 
         curY += s2H + 7;
 
-        // Section 3: Site Remarks And Reading
-        var cardW = 276;
-        var cardH = 158;
-        var leftX = 15;
-        var rightX = 304;
+        // 🟢 2. Smart Anomaly & Risk Audit Panel (Proper Case)
+        var auditAlerts = [];
+        var rawLoadVal = parseFloat(String(getV(["LOAD IN KW", "LOAD", "LOAD_KW"])).replace(/[^0-9.-]/g, '')) || 0;
+        var bMtrClean = String(getV(["BILLED METER NUMBER", "MASTER METER NUMBER"])).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        var siteMtrClean = String(getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"])).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-        // Section Header for Point 3
-        doc.setFontSize(8.5); doc.setFont("helvetica", "bold"); doc.setTextColor(15, 23, 42);
-        doc.text("3. SITE REMARKS AND READING", 18, curY + 8);
-        curY += 12;
-
-        // Left Card: Main Meter
-        doc.setFillColor(248, 250, 252);
-        doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(leftX, curY, cardW, cardH, 5, 5, 'FD');
-
-        doc.setFontSize(8); doc.setFont("helvetica", "bold"); doc.setTextColor(30, 64, 175);
-        doc.text("MAIN METER STATUS", leftX + 10, curY + 14);
-
-        doc.setFillColor(isMainMri ? 22 : 220, isMainMri ? 163 : 38, isMainMri ? 74 : 38);
-        doc.roundedRect(leftX + cardW - 52, curY + 5.5, 42, 11, 2, 2, 'F');
-        doc.setFontSize(6.2); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold");
-        doc.text("MRI: " + (isMainMri ? "True" : "False"), leftX + cardW - 31, curY + 13.5, { align: "center" });
-
-        function drawCardRow(lbl, val, x, y, isRed) {
-          doc.setFontSize(6.8); doc.setFont("helvetica", "normal"); doc.setTextColor(100, 116, 139);
-          doc.text(lbl, x, y);
-          doc.setFont("helvetica", "bold");
-          if (isRed) doc.setTextColor(220, 38, 38); else doc.setTextColor(15, 23, 42);
-          doc.text(String(val), x + 92, y);
+        if (bMtrClean && siteMtrClean && bMtrClean !== siteMtrClean && !["NOMTR", "0", "BLANK"].includes(siteMtrClean)) {
+          auditAlerts.push("Meter Mismatch: Billed (" + bMtrClean + ") != Site (" + siteMtrClean + ")");
         }
 
-        var mY = curY + 28, mGap = 11;
-        drawCardRow("Billed Meter No:", getV(["BILLED METER NUMBER", "MASTER METER NUMBER"]), leftX + 10, mY, false);
-        drawCardRow("Master Meter Make:", getV(["MASTER METER MAKE"]), leftX + 10, mY + mGap, false);
-        drawCardRow("Site Main Meter No:", getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"]), leftX + 10, mY + mGap * 2, false);
-        drawCardRow("Site Main Meter Make:", getV(["LAST MONTH FINAL MM MAKE", "FINAL VISITED MAIN METER MAKE"]), leftX + 10, mY + mGap * 3, false);
-        drawCardRow("Exception Type:", getV(["EXCEPTION TYPE (MAIN METER)"]), leftX + 10, mY + mGap * 4, true);
-        drawCardRow("Site Observation:", getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"]), leftX + 10, mY + mGap * 5, false);
+        var mdKwVal = parseFloat(String(getV(["MRI MD KW", "MRI KW UHI", "KW_H2"], "0")).replace(/[^0-9.-]/g, '')) || 0;
+        if (rawLoadVal > 0 && mdKwVal > rawLoadVal) {
+          auditAlerts.push("MD Overload: MD (" + mdKwVal + " kW) > Load (" + rawLoadVal + " kW)");
+        }
 
-        doc.setDrawColor(203, 213, 225); doc.setLineDashPattern([2, 2], 0); doc.line(leftX + 10, curY + 98, leftX + cardW - 10, curY + 98); doc.setLineDashPattern([], 0);
+        var isMainMriCheck = String(getV(["IS MRI AVAILABLE (MAIN METER)"])).trim().toUpperCase() === "TRUE";
+        var kwhVal = parseFloat(String(getV(["MRI KWH", "MRIKWH", "KWH_H1"], "0")).replace(/[^0-9.-]/g, '')) || 0;
+        if (isMainMriCheck && rawLoadVal >= 5 && kwhVal === 0) {
+          auditAlerts.push("Zero Consumption: MRI Available but kWh = 0.00");
+        }
 
-        doc.setFontSize(7.2); doc.setFont("helvetica", "bold"); doc.setTextColor(30, 64, 175);
-        doc.text("MRI Readings (Main):", leftX + 10, curY + 110);
-        doc.setFontSize(6.8); doc.setTextColor(15, 23, 42);
-        doc.text("kWh: " + mainKwh + " | kVAh: " + mainKvah, leftX + 10, curY + 124);
-        doc.text("MD (kW): " + mainKw + " | MD (kVA): " + mainKva, leftX + 10, curY + 138);
+        var mainRemUpper = String(getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"])).toUpperCase();
+        if (mainRemUpper.includes("RTC DEFECTIVE") || mainRemUpper.includes("RTC DEFECT")) {
+          auditAlerts.push("RTC Defective Flag: Meter internal clock error");
+        }
 
-        // Right Card: Pole Meter
-        doc.setFillColor(248, 250, 252);
-        doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(rightX, curY, cardW, cardH, 5, 5, 'FD');
+        if (auditAlerts.length > 0) {
+          var auditH = 14 + (auditAlerts.length * 11);
+          doc.setFillColor(254, 242, 242);
+          doc.setDrawColor(248, 113, 113);
+          doc.roundedRect(15, curY, 565, auditH, 4, 4, 'FD');
 
-        doc.setFontSize(8); doc.setFont("helvetica", "bold"); doc.setTextColor(4, 120, 87);
-        doc.text("POLE METER STATUS & RDG READINGS", rightX + 10, curY + 14);
+          doc.setFontSize(7.5); doc.setFont("helvetica", "bold"); doc.setTextColor(185, 28, 28);
+          doc.text("! Audit & Risk Diagnostics (" + auditAlerts.length + " Alerts Found)", 25, curY + 10);
 
-        doc.setFillColor(isPoleMri ? 22 : 100, isPoleMri ? 163 : 116, isPoleMri ? 74 : 139);
-        doc.roundedRect(rightX + cardW - 52, curY + 5.5, 42, 11, 2, 2, 'F');
-        doc.setFontSize(6.2); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold");
-        doc.text("MRI: " + (isPoleMri ? "True" : "False"), rightX + cardW - 31, curY + 13.5, { align: "center" });
+          doc.setFontSize(6.8); doc.setFont("helvetica", "normal"); doc.setTextColor(153, 27, 27);
+          for (var aIdx = 0; aIdx < auditAlerts.length; aIdx++) {
+            doc.text("• " + auditAlerts[aIdx], 28, curY + 21 + (aIdx * 11));
+          }
+          curY += auditH + 6;
+        } else {
+          doc.setFillColor(240, 253, 244);
+          doc.setDrawColor(134, 239, 172);
+          doc.roundedRect(15, curY, 565, 17, 4, 4, 'FD');
+          doc.setFontSize(7.2); doc.setFont("helvetica", "bold"); doc.setTextColor(21, 128, 61);
+          doc.text("Audit Status: Normal (No Discrepancy or Anomaly Found)", 25, curY + 11.5);
+          curY += 23;
+        }
 
-        var pY = curY + 28;
-        drawCardRow("Site Pole Meter No:", getV(["LAST MONTH FINAL PM NO.", "FINAL VISITED POLE METER NO."]), rightX + 10, pY, false);
-        drawCardRow("Site Pole Make:", getV(["LAST MONTH FINAL PM MAKE", "FINAL VISITED POLE METER MAKE"]), rightX + 10, pY + mGap, false);
-        drawCardRow("Exception Type:", getV(["EXCEPTION TYPE (POLE METER)"]), rightX + 10, pY + mGap * 2, true);
-        drawCardRow("Site Observation:", getV(["FINAL_POLE_METER_SITE_REMARK", "SITE REMARK (POLE)"]), rightX + 10, pY + mGap * 3, false);
-        drawCardRow("Field Remark:", getV(["REMARK", "M_REMARK"]), rightX + 10, pY + mGap * 4, false);
+        // 🟢 3. Side-by-Side Meter Comparison Table (Proper Case)
+        var compTableData = [
+          ["Billed / Site Meter No", getV(["LAST MONTH FINAL MM NO.", "FINAL VISITED MAIN METER NUMBER"]), getV(["LAST MONTH FINAL PM NO.", "FINAL VISITED POLE METER NO."])],
+          ["Meter Make", getV(["LAST MONTH FINAL MM MAKE", "FINAL VISITED MAIN METER MAKE"]), getV(["LAST MONTH FINAL PM MAKE", "FINAL VISITED POLE METER MAKE"])],
+          ["Exception Type", getV(["EXCEPTION TYPE (MAIN METER)"]), getV(["EXCEPTION TYPE (POLE METER)"])],
+          ["Site Observation", getV(["FINAL_MAIN_METER_SITE_REMARK", "SITE REMARK"]), getV(["FINAL_POLE_METER_SITE_REMARK", "SITE REMARK (POLE)"])],
+          ["MRI Status", isMainMri ? "True" : "False", isPoleMri ? "True" : "False"],
+          ["kWh / kVAh Readings", mainKwh + " / " + mainKvah, poleKwh + " / " + poleKvah],
+          ["MD kW / MD kVA", mainKw + " kW / " + mainKva + " kVA", poleKw + " kW / " + poleKva + " kVA"]
+        ];
 
-        doc.setDrawColor(203, 213, 225); doc.setLineDashPattern([2, 2], 0); doc.line(rightX + 10, curY + 98, rightX + cardW - 10, curY + 98); doc.setLineDashPattern([], 0);
+        doc.autoTable({
+          head: [["Parameter / Attribute", "Main Meter", "Pole Meter"]],
+          body: compTableData,
+          startY: curY,
+          margin: { left: 15, right: 15 },
+          theme: 'grid',
+          tableWidth: 565,
+          styles: {
+            fontSize: 6.8,
+            cellPadding: 3,
+            halign: 'center',
+            valign: 'middle',
+            lineColor: [226, 232, 240],
+            lineWidth: 0.5,
+            textColor: [15, 23, 42]
+          },
+          columnStyles: {
+            0: { halign: 'left', fontStyle: 'bold', cellWidth: 145, fillColor: [248, 250, 252] },
+            1: { cellWidth: 210 },
+            2: { cellWidth: 210 }
+          },
+          headStyles: {
+            fillColor: [15, 23, 42],
+            textColor: [255, 255, 255],
+            fontSize: 7.2,
+            fontStyle: 'bold',
+            halign: 'center',
+            cellPadding: 3.5
+          },
+          didParseCell: function(data) {
+            if (data.row.section === 'head') {
+              if (data.column.index === 1) data.cell.styles.fillColor = [30, 64, 175];
+              if (data.column.index === 2) data.cell.styles.fillColor = [4, 120, 87];
+            }
+            if (data.row.section === 'body') {
+              if (data.row.index === 2 && data.column.index > 0) {
+                data.cell.styles.textColor = [220, 38, 38];
+                data.cell.styles.fontStyle = 'bold';
+              }
+              if (data.row.index === 4 && data.column.index > 0) {
+                var isOk = data.cell.text && data.cell.text[0] === "True";
+                data.cell.styles.textColor = isOk ? [21, 128, 61] : [220, 38, 38];
+                data.cell.styles.fontStyle = 'bold';
+              }
+              if (data.row.index === 5 && data.column.index > 0) {
+                data.cell.styles.fontStyle = 'bold';
+              }
+              if (data.row.index === 6 && data.column.index > 0) {
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = (data.column.index === 1) ? [30, 64, 175] : [4, 120, 87];
+              }
+            }
+          }
+        });
 
-        doc.setFontSize(7.2); doc.setFont("helvetica", "bold"); doc.setTextColor(4, 120, 87);
-        doc.text("Pole Meter Readings (RDG Sheet):", rightX + 10, curY + 110);
-        doc.setFontSize(6.8); doc.setTextColor(15, 23, 42);
-        doc.text("kWh: " + poleKwh + " | kVAh: " + poleKvah, rightX + 10, curY + 124);
-        doc.text("MD (kW): " + poleKw + " | MD (kVA): " + poleKva, rightX + 10, curY + 138);
-
-        curY += cardH + 7;
+        curY = doc.lastAutoTable.finalY + 8;
 
         // Section 4: Billing Execution Details
         var s4H = isBilled ? 40 : 54;
@@ -7346,7 +7524,7 @@ var selectedDivisions = [];
         doc.roundedRect(15, curY, 565, s4H, 5, 5, 'FD');
 
         doc.setFontSize(8.2); doc.setFont("helvetica", "bold"); doc.setTextColor(15, 23, 42);
-        doc.text("4. BILLING EXECUTION DETAILS", 25, curY + 13);
+        doc.text("4. Billing Execution Details", 25, curY + 13);
         doc.setDrawColor(245, 158, 11); doc.setLineWidth(1.2); doc.line(25, curY + 16, 565, curY + 16);
 
         var rB1 = curY + 28;
@@ -7390,7 +7568,7 @@ var selectedDivisions = [];
         doc.roundedRect(15, curY, 565, s5H, 5, 5, 'FD');
 
         doc.setFontSize(8.2); doc.setFont("helvetica", "bold"); doc.setTextColor(15, 23, 42);
-        doc.text("5. METER READERS DETAILS", 25, curY + 13);
+        doc.text("5. Meter Readers Details", 25, curY + 13);
         doc.setDrawColor(139, 92, 246); doc.setLineWidth(1.2); doc.line(25, curY + 16, 565, curY + 16);
 
         var rMR1 = curY + 28;
@@ -10963,11 +11141,93 @@ function toggleDarkModeTheme() {
 
             statusDiv.innerText = `File ${f + 1}/${files.length} (${rawFileName}) reading...`;
 
-            // 🟢 Scope Detection (Main vs Pole)
-            var isPoleScope = upperFileName.includes("POLE");
-            var isMainScope = upperFileName.includes("MAIN");
+            // 🟢 1. Multi-Sheet Smart Detection Engine
+            var arrayBuffer = await file.arrayBuffer();
+            var workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
+            
+            var targetSheetName = "";
+            var jsonData = [];
 
-            // 🟢 Load Detection (10 KW and Above vs 5-9 KW)
+            // (A) प्राथमिक खोज: अगर किसी शीट का नाम DATA / LIST / RECORDS / PENDING हो
+            var preferredSheet = workbook.SheetNames.find(function(sName) {
+              var sUpper = sName.toUpperCase().trim();
+              return sUpper === "DATA" || sUpper.includes("DATA") || sUpper.includes("PENDING") || sUpper.includes("LIST") || sUpper.includes("RECORDS");
+            });
+
+            if (preferredSheet) {
+              var sObj = workbook.Sheets[preferredSheet];
+              var rows = XLSX.utils.sheet_to_json(sObj, { defval: "", raw: false });
+              if (rows && rows.length > 0) {
+                targetSheetName = preferredSheet;
+                jsonData = rows;
+              }
+            }
+
+            // (B) फ़ॉलबैक: सभी शीट्स स्कैन करके वह शीट चुनें जिसमें 'ACCOUNT' कॉलम और सबसे ज़्यादा रोज़ हों
+            if (jsonData.length === 0) {
+              var bestSheetName = "";
+              var maxValidRows = 0;
+              var bestData = [];
+
+              workbook.SheetNames.forEach(function(sName) {
+                // 'Summary' या 'Dashboard' जैसी शीट्स को बायपास करें
+                if (sName.toUpperCase().includes("SUMMARY") && workbook.SheetNames.length > 1) return;
+
+                var sObj = workbook.Sheets[sName];
+                var rows = XLSX.utils.sheet_to_json(sObj, { defval: "", raw: false });
+                if (!rows || rows.length === 0) return;
+
+                // चेक करें कि क्या इस शीट में Account No वाला कॉलम मौजूद है
+                var cols = Object.keys(rows[0] || {}).map(function(k){ return k.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+                var hasAccountCol = cols.some(function(c){ return c.includes("ACCOUNT") || c.includes("ACCT") || c.includes("CONSUMERNO") || c.includes("CANUMBER"); });
+
+                // अगर Account कॉलम है और इसमें डेटा पंक्तियाँ सबसे अधिक हैं
+                if (hasAccountCol && rows.length > maxValidRows) {
+                  maxValidRows = rows.length;
+                  bestSheetName = sName;
+                  bestData = rows;
+                }
+              });
+
+              if (bestData.length > 0) {
+                targetSheetName = bestSheetName;
+                jsonData = bestData;
+              } else {
+                // अगर कुछ न मिले तो डिफ़ॉल्ट पहली शीट लें
+                targetSheetName = workbook.SheetNames[0];
+                jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[targetSheetName], { defval: "", raw: false });
+              }
+            }
+
+            if (jsonData.length === 0) continue;
+
+            // 🟢 2. Scope Detection (File Name, Sheet Name और Headers की संयुक्त जाँच)
+            var upperSheetName = String(targetSheetName || "").toUpperCase();
+            var headersJoined = Object.keys(jsonData[0] || {}).join(" ").toUpperCase();
+
+            var hasPoleToken = upperFileName.includes("POLE") || upperSheetName.includes("POLE") || headersJoined.includes("POLE");
+            var hasMainToken = upperFileName.includes("MAIN") || upperSheetName.includes("MAIN") || headersJoined.includes("MAIN");
+
+            var isPoleScope = false;
+            var isMainScope = false;
+
+            if (hasPoleToken && !hasMainToken) {
+              isPoleScope = true;
+            } else if (hasMainToken && !hasPoleToken) {
+              isMainScope = true;
+            } else if (hasPoleToken && hasMainToken) {
+              // यदि दोनों शब्द मिलते हैं, तो File Name के आधार पर प्राथमिकता दें
+              if (upperFileName.includes("POLE") && !upperFileName.includes("MAIN")) {
+                isPoleScope = true;
+              } else {
+                isMainScope = true;
+              }
+            } else {
+              // डिफ़ॉल्ट रूप से Main Meter माना जाएगा
+              isMainScope = true;
+            }
+
+            // 🟢 3. Load Detection (10 KW and Above vs 5-9 KW)
             var loadTag = "";
             if (upperFileName.includes("10")) {
               loadTag = "10 KW and Above";
@@ -10981,35 +11241,23 @@ function toggleDarkModeTheme() {
               loadTag = "5-9 KW";
             }
 
-            // 🟢 Dynamic Columns Definition
+            // 🟢 4. केवल संबंधित स्कोप के विशिष्ट कॉलम ही सेट होंगे
             var activeHeaders = [];
-            if (isPoleScope && !isMainScope) {
+            if (isPoleScope) {
               activeHeaders = [
                 "Pendency", "Account No", "Division", "Consumer Name", "Meter Type", 
                 "Billed Meter Number", "Site Remark (Pole Meter)", "New Meter Number (Pole Meter)", 
                 "New-Meter-Mri (Yes/No) (Pole Meter)", "Load Group"
               ];
-            } else if (isMainScope && !isPoleScope) {
+            } else {
               activeHeaders = [
                 "Pendency", "Account No", "Division", "Consumer Name", "Meter Type", 
                 "Billed Meter Number", "Site Remark (Main Meter)", "New Meter Number (Main Meter)", 
                 "New-Meter-Mri (Yes/No) (Main Meter)", "Load Group"
               ];
-            } else {
-              activeHeaders = [
-                "Pendency", "Account No", "Division", "Consumer Name", "Site Remark (Main Meter)", 
-                "New Meter Number (Main Meter)", "New-Meter-Mri (Yes/No) (Main Meter)", "Meter Type", 
-                "Billed Meter Number", "Site Remark (Pole Meter)", "New Meter Number (Pole Meter)", 
-                "New-Meter-Mri (Yes/No) (Pole Meter)", "Load Group"
-              ];
             }
 
             var fileDataRows = [activeHeaders];
-            var arrayBuffer = await file.arrayBuffer();
-            var workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
-            var targetSheetName = workbook.SheetNames.includes("DATA") ? "DATA" : workbook.SheetNames[0];
-            var sheet = workbook.Sheets[targetSheetName];
-            var jsonData = XLSX.utils.sheet_to_json(sheet, { defval: "", raw: false });
 
             if (jsonData.length === 0) continue;
 
@@ -11366,7 +11614,7 @@ function toggleDarkModeTheme() {
                 if (res && res.success) {
                   statusDiv.style.color = "#27ae60";
                   statusDiv.innerText = "✅ " + res.updatedCount + " रिकॉर्ड्स सफलतापूर्वक Bulk Update हो गए!";
-                  calculateAnalyticsKPICards();
+                  if (typeof calculateAnalyticsKPICards === "function") { calculateAnalyticsKPICards(); }
                   processClientFilterQuery();
                   setTimeout(closeBulkUpdateModal, 2500);
                 } else {
@@ -13717,12 +13965,35 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
       function confirmAppExit() {
         var m = document.getElementById('app-exit-confirm-modal');
         if (m) m.style.display = 'none';
-        // Browser tab close / back exit
+
+        // 1. प्राथमिक प्रयास: विंडो बंद करना
         try {
+          window.open('', '_self', '');
           window.close();
         } catch(e) {}
-        // Agar window.close block ho toh history exit karein
-        history.go(-2);
+
+        // 2. यदि ब्राउज़र close() ब्लॉक कर दे, तो हिस्ट्री को खाली पेज पर रीडायरेक्ट करें
+        setTimeout(function() {
+          try {
+            window.location.replace("about:blank");
+          } catch(e) {}
+
+          // 3. PWA / Standalone मोड के लिए: ऐप UI को पूरी तरह खाली करके एग्जिट स्क्रीन दिखाएँ
+          document.body.innerHTML = `
+            <div style="position:fixed; inset:0; background:#0f172a; color:#f8fafc; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans', sans-serif; text-align:center; padding:20px; z-index:9999999999;">
+              <div style="width:64px; height:64px; border-radius:50%; background:rgba(34,197,94,0.15); color:#22c55e; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:16px;">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <h3 style="margin:0 0 8px 0; font-size:18px; font-weight:800;">Application Closed</h3>
+              <p style="margin:0 0 24px 0; font-size:13px; color:#94a3b8; line-height:1.5; max-width:320px;">
+                आपका सेशन समाप्त हो गया है। आप इस टैब को बंद कर सकते हैं या मोबाइल का होम बटन दबा सकते हैं।
+              </p>
+              <button onclick="location.reload()" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; padding:8px 18px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">
+                <i class="fa-solid fa-rotate-right me-1"></i> Re-open Portal
+              </button>
+            </div>
+          `;
+        }, 150);
       }
 
       var lastHomeBackPressTime = 0;
@@ -13839,7 +14110,8 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
     { title: 'Matching With Data', icon: 'fa-solid fa-code-compare', color: '#0284c7', action: function(e){ openDataMatcherModal(e); } },
     { title: 'Bulk Column Update', icon: 'fa-solid fa-file-pen', color: '#6366f1', action: function(){ openCustomBulkModal(); } },
     { title: 'Pendency For Remark', icon: 'fa-solid fa-file-circle-check', color: '#0284c7', action: function(){ openPendencyFinderModal(); } },
-    { title: 'New Consumers Add in Master', icon: 'fa-solid fa-user-plus', color: '#059669', action: function(){ openNewConsumerModal(); } }
+    { title: 'New Consumers Add in Master', icon: 'fa-solid fa-user-plus', color: '#059669', action: function(){ openNewConsumerModal(); } },
+    { title: 'Monthly Cycle Rollover', icon: 'fa-solid fa-arrows-rotate', color: '#ea580c', action: function(e){ triggerMonthlyRolloverProcess(e); } }
   ];
 
   // 🟢 Seedhe LocalStorage Cache se apps nikaalein (No network call - Pure 0ms instant)
