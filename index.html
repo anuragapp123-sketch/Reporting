@@ -42,21 +42,34 @@
     
     <style>
       :root { 
-        --primary: #1a73e8; 
-        --dark: #0f172a; 
-        --border: #cbd5e1; 
-        --sidebar: #ffffff; 
-        --sidebar-text: #0f172a;
-        --sidebar-border: #cbd5e1;
-        --sidebar-btn-bg: #f8fafc;
-        --success: #1d6f42; 
-        --orange: #e67e22; 
-        --bg-main: #f8fafc;
-        --card-bg: #ffffff;
-        --text-main: #1e293b;
-        --text-muted: #64748b;
-        --table-row-hover: #f1f5f9;
-      }
+  --primary: #4f46e5;
+  --primary-light: #6366f1;
+  --primary-dark: #4338ca;
+  --accent: #06b6d4;
+  --accent-warm: #f59e0b;
+  --dark: #0f172a; 
+  --border: #e2e8f0; 
+  --sidebar: #ffffff; 
+  --sidebar-text: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-btn-bg: #f8fafc;
+  --success: #059669; 
+  --orange: #ea580c; 
+  --bg-main: #f1f5f9;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --table-row-hover: #f8fafc;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
 
      /* 🟢 Smart Row Status Tinting */
       tr.row-tint-unbilled { background-color: rgba(239, 68, 68, 0.08) !important; }
@@ -96,21 +109,23 @@
 
       /* 🟢 Official Clean Executive Corporate Header */
       .top-navbar {
-  height: 50px;
+  height: 58px;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: #1a1a2e; /* Professional Deep Dark Navy */
-  border-bottom: 2px solid #1a73e8;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 0 20px;
   box-sizing: border-box;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
       /* Live Date Time Center Capsule Widget */
@@ -144,8 +159,9 @@
 
       body.dark-mode {
         --bg-main: #121418;
+        --bg-gradient: linear-gradient(135deg, #0f1117 0%, #131624 100%);
         --card-bg: #1e222b;
-        --sidebar: #1e222b; /* 🌙 Dark Mode me Deep Dark Sidebar */
+        --sidebar: #1e222b;
         --sidebar-text: #e2e8f0;
         --sidebar-border: #2d323f;
         --sidebar-btn-bg: rgba(255, 255, 255, 0.03);
@@ -332,14 +348,23 @@ html, body {
         align-items: center;
       }
       .btn-page {
-        padding: 5px 10px;
-        border: 1px solid var(--border);
-        background: white;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 11px;
-        font-weight: bold;
-      }
+  padding: 7px 14px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+.btn-page:hover:not(:disabled) {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4f46e5;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.12);
+}
       body.dark-mode .btn-page {
         background: #2a303c;
         color: white;
@@ -654,10 +679,16 @@ html, body {
 
       /* 🟢 Side Menu Disabled Completely */
       .sidebar { 
-        display: none !important; 
-        width: 0 !important; 
-        visibility: hidden !important;
-      }
+  display: none !important; 
+  width: 0 !important; 
+  visibility: hidden !important;
+  position: fixed;
+  top: 58px;
+  left: 0;
+  height: calc(100vh - 58px);
+  overflow-y: auto;
+  z-index: 999;
+}
       
       .brand-header { 
   padding: 4px 4px 10px 4px; 
@@ -770,20 +801,21 @@ html, body {
 
       /* Merged .app-container into single definition */
       .app-container { 
-        margin-left: 0 !important; 
-        margin-top: 50px; 
-        padding: 15px; 
-        width: 100% !important; 
-        max-width: 100% !important; 
-        box-sizing: border-box; 
-        height: calc(100vh - 50px); 
-        display: flex; 
-        flex-direction: column; 
-        overflow-y: auto; 
-        overflow-x: hidden; 
-        transition: all 0.3s ease; 
-        -webkit-overflow-scrolling: touch;
-      }
+  margin-left: 0 !important; 
+  margin-top: 58px; 
+  padding: 20px; 
+  width: 100% !important; 
+  max-width: 100% !important; 
+  box-sizing: border-box; 
+  height: calc(100vh - 58px); 
+  display: flex; 
+  flex-direction: column; 
+  overflow-y: auto; 
+  overflow-x: hidden; 
+  transition: all 0.3s ease; 
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-gradient);
+}
 
       .table-wrapper, .matrix-table-wrapper {
   -webkit-overflow-scrolling: touch !important;
@@ -856,7 +888,21 @@ table.data-grid {
       .sync-status-bar.success { background: #d4edda; color: #155724; border-color: #c3e6cb; }
       .update-info-text { font-size: 11px; color: #7f8c8d; font-weight: bold; text-align: right; margin-top: -5px; margin-bottom: 10px; text-transform: uppercase; display: block; }
 
-      .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 15px; border: 1px solid var(--border); width: 100%; box-sizing: border-box; }
+      .filter-bar { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+  gap: 12px; 
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px; 
+  border-radius: 14px; 
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04); 
+  margin-bottom: 16px; 
+  border: 1px solid #e2e8f0; 
+  width: 100%; 
+  box-sizing: border-box; 
+}
       .filter-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
       .filter-group label { font-size: 10.5px; font-weight: 700; color: #5f6368; text-transform: uppercase; letter-spacing: 0.3px; }
       
@@ -918,19 +964,19 @@ table.data-grid {
 
       
       .hub-greeting-capsule {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: linear-gradient(135deg, rgba(26,115,232,0.1), rgba(245,158,11,0.15));
-        border: 1px solid rgba(245,158,11,0.3);
-        padding: 5px 16px;
-        border-radius: 30px;
-        font-size: 12.5px;
-        font-weight: 800;
-        color: var(--text-main);
-        margin-bottom: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      }
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fef3c7 100%);
+  border: 1px solid #c7d2fe;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1e1b4b;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+}
       .hub-greeting-icon {
         font-size: 16px;
         animation: pulseIcon 2.5s infinite ease-in-out;
@@ -940,16 +986,18 @@ table.data-grid {
         50% { transform: scale(1.15) rotate(5deg); }
       }
       .hub-hero-title {
-        font-family: var(--font-brand);
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-        background: linear-gradient(135deg, #1a73e8, #0ea5e9);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 3px;
-        text-align: center;
-      }
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+  text-align: center;
+  line-height: 1.2;
+}
       .hub-hero-subtitle {
         font-size: 12px;
         color: var(--text-muted);
@@ -1009,10 +1057,10 @@ table.data-grid {
 
         /* 📱 Mobile Par Icons Chote (Fintech App Style) */
         .hub-card {
-          min-height: 98px !important;
-          padding: 8px 6px !important;
-          border-radius: 12px !important;
-        }
+  min-height: 110px !important;
+  padding: 12px 10px !important;
+  border-radius: 14px !important;
+}
         .hub-card-icon {
           width: 32px !important;
           height: 32px !important;
@@ -1062,23 +1110,23 @@ table.data-grid {
 
       /* 🟢 Fintech Sleek Card Style */
       .hub-card {
-        background: var(--card-bg);
-        border: 1px solid rgba(226, 232, 240, 0.8);
-        border-radius: 14px;
-        padding: 12px 10px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-        position: relative;
-        min-height: 128px;
-        justify-content: center;
-        overflow: hidden;
-        -webkit-tap-highlight-color: transparent;
-      }
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04);
+  position: relative;
+  min-height: 148px;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
       .hub-card:hover {
         transform: translateY(-3px);
         box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.08);
@@ -1097,10 +1145,10 @@ table.data-grid {
         border-radius: 16px;
       }
       .hub-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-        border-color: var(--primary);
-      }
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.15), 0 4px 12px rgba(79, 70, 229, 0.08);
+  border-color: #c7d2fe;
+}
       .hub-card:hover::before {
         opacity: 1;
       }
@@ -1114,17 +1162,17 @@ table.data-grid {
         background: linear-gradient(135deg, rgba(26,115,232,0.15), rgba(26,115,232,0.05));
       }
       .hub-card-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 17px;
-        margin-bottom: 6px;
-        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.04);
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
       .hub-card:hover .hub-card-icon {
         transform: scale(1.08) rotate(-3deg);
       }
@@ -1148,6 +1196,66 @@ table.data-grid {
         line-height: 1.3;
         font-weight: 600;
       }
+            /* 🟢 KPI Cards for Analytics Dashboard */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .kpi-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .kpi-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(180deg, #4f46e5, #06b6d4);
+        border-radius: 4px 0 0 4px;
+      }
+      .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.12);
+        border-color: #c7d2fe;
+      }
+
+      .kpi-title {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        min-height: 26px;
+        line-height: 1.25;
+      }
+
+      .kpi-value {
+        font-size: 22px;
+        font-weight: 900;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      body.dark-mode .kpi-card {
+        background: linear-gradient(135deg, #1e222b 0%, #171a21 100%);
+        border-color: #2d323f;
+      }
+      body.dark-mode .kpi-title { color: #94a3b8; }
+      body.dark-mode .kpi-value { color: #f1f5f9; }
       .hub-card-badge {
         position: absolute;
         top: 8px;
@@ -1254,17 +1362,17 @@ table.data-grid {
         background: linear-gradient(135deg, rgba(26,115,232,0.18), rgba(26,115,232,0.06));
       }
       .hub-sub-tile .sub-tile-icon-box {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 17px;
-        margin-bottom: 4px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
       .hub-sub-tile:hover .sub-tile-icon-box {
         transform: scale(1.12) rotate(-4deg);
       }
@@ -1411,9 +1519,9 @@ table.data-grid {
       }
       .btn-icon { 
   border: none; 
-  height: 34px; 
-  padding: 0 10px; 
-  border-radius: 6px; 
+  height: 38px; 
+  padding: 0 14px; 
+  border-radius: 10px; 
   cursor: pointer; 
   display: flex; 
   justify-content: center; 
@@ -1421,9 +1529,10 @@ table.data-grid {
   font-size: 12px; 
   font-weight: 700; 
   color: white; 
-  transition: transform 0.18s cubic-bezier(0.4,0,0.2,1), box-shadow 0.18s ease, opacity 0.18s ease;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   will-change: transform;
+  letter-spacing: 0.2px;
 }
 .btn-icon:hover {
   transform: translateY(-1.5px);
@@ -1434,25 +1543,28 @@ table.data-grid {
   opacity: 0.85;
   transition: all 0.05s ease;
 }
-      .btn-excel { background: var(--success); } .btn-pdf { background: #c00000; } .btn-summary { background: var(--orange); }
+      .btn-excel { background: linear-gradient(135deg, #059669, #047857); } 
+.btn-pdf { background: linear-gradient(135deg, #dc2626, #b91c1c); } 
+.btn-summary { background: linear-gradient(135deg, #ea580c, #c2410c); }
       .btn-icon:hover { transform: translateY(-2px); opacity: 0.9; }
       .btn-icon.active-toggle { outline: 3px solid var(--dark); box-shadow: 0 0 8px var(--orange); }
 
       table.data-grid th { 
-        background: #0b3c5d; 
-        color: white; 
-        position: sticky; 
-        top: 0; 
-        font-weight: bold; 
-        padding: 8px 6px; 
-        border: 1px solid var(--border); 
-        z-index: 2; 
-        text-transform: uppercase; 
-        font-size: 11px; 
-        white-space: nowrap; 
-        vertical-align: middle; 
-        height: 35px; 
-      }
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: white; 
+  position: sticky; 
+  top: 0; 
+  font-weight: 700; 
+  padding: 10px 8px; 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  z-index: 2; 
+  text-transform: uppercase; 
+  font-size: 10.5px; 
+  letter-spacing: 0.4px;
+  white-space: nowrap; 
+  vertical-align: middle; 
+  height: 40px; 
+}
 
       table.data-grid th {
         font-size: 10px !important;
@@ -1461,13 +1573,14 @@ table.data-grid {
       }
       table.data-grid td { 
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-        padding: 4px 6px !important; 
-        border: 1px solid var(--border); 
-        white-space: nowrap; 
-        font-weight: 500; 
-        font-size: 11px !important; /* Screen clear 8.5pt equivalent */
-        text-align: center !important;
-      }
+  padding: 8px 10px !important; 
+  border: 1px solid #e2e8f0; 
+  white-space: nowrap; 
+  font-weight: 500; 
+  font-size: 11.5px !important;
+  text-align: center !important;
+  line-height: 1.3;
+}
 
       /* हेडर टेक्स्ट और फ़िल्टर आइकन ओवरलैप से बचाव */
       table.data-grid th {
@@ -1476,7 +1589,13 @@ table.data-grid {
         position: relative;
       }
 
-      table.data-grid tr:hover { background: #f1f3f4; }
+      table.data-grid tr:hover { 
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.04) 0%, rgba(79, 70, 229, 0.08) 100%) !important; 
+  transition: background 0.15s ease;
+}
+body.dark-mode table.data-grid tr:hover { 
+  background: rgba(99, 102, 241, 0.12) !important; 
+}
 
       .summary-card-panel { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
       .pivot-ctrl-header { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: #f1f3f4; padding: 12px; border-radius: 6px; margin-bottom: 15px; border: 1px solid var(--border); }
@@ -1595,7 +1714,7 @@ table.data-grid {
           gap: 8px !important; 
           padding: 10px !important; 
         }
-
+        /* Mobile-only KPI Override */
         .kpi-grid {
           grid-template-columns: repeat(2, 1fr) !important;
           gap: 6px !important;
@@ -1979,20 +2098,22 @@ table.data-grid {
 
         /* मोबाइल पर एक्सपोर्ट मेनू बटन के ठीक नीचे खुलेगा */
         @media (max-width: 850px) {
-          .export-dropdown-menu {
-            position: absolute !important;
-            top: 100% !important;
-            bottom: auto !important;
-            right: 0 !important;
-            left: auto !important;
-            transform: none !important;
-            width: 200px !important;
-            max-width: 220px !important;
-            margin-top: 4px !important;
-            z-index: 999999 !important;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2) !important;
-          }
-        }
+  .export-dropdown-menu {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    left: 20px !important;
+    width: auto !important;
+    max-width: calc(100vw - 40px) !important;
+    margin-top: 0 !important;
+    z-index: 999999 !important;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.3) !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+    animation: slideUpWidget 0.25s ease-out !important;
+  }
+}
         .action-btn-cluster::-webkit-scrollbar { display: none; }
         .action-btn-cluster > * {
           flex: 0 0 auto !important;
@@ -2057,7 +2178,11 @@ table.data-grid {
       body.dark-mode {
         color: #e2e8f0 !important;
       }
-      body.dark-mode table.data-grid th { background: #0b3c5d !important; color: #ffffff !important; }
+      body.dark-mode table.data-grid th { 
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%) !important; 
+  color: #ffffff !important; 
+  border-color: rgba(255,255,255,0.08) !important;
+}
       body.dark-mode table.data-grid td { background-color: transparent !important; color: #e2e8f0 !important; }
       body.dark-mode table.data-grid td span { color: #e2e8f0 !important; }
       body.dark-mode table.data-grid td span[style*="background"] { color: inherit !important; }
@@ -2609,7 +2734,7 @@ table.data-grid {
             <i class="fa-solid fa-arrow-left"></i> Back to Main Hub
           </button>
           
-                    <div style="background: linear-gradient(135deg, #0b3c5d 0%, #1a73e8 100%); border-radius: 10px; padding: 10px 16px; box-shadow: 0 6px 16px rgba(11,60,93,0.22); text-align: center; color: white; margin-bottom: 10px;">
+                    <div style="background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 50%, #06b6d4 100%); border-radius: 16px; padding: 20px 24px; box-shadow: 0 12px 32px rgba(79, 70, 229, 0.25); text-align: center; color: white; margin-bottom: 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <div style="display:flex; align-items:center; gap:6px;">
                 <span style="display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:12px; font-size:9.5px; font-weight:800;">
@@ -2624,12 +2749,12 @@ table.data-grid {
             <div style="position: relative; max-width: 100%; margin: 8px 0 0 0; z-index: 99999; pointer-events: auto;">
               <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #1a73e8; pointer-events: none; z-index: 2;"></i>
               <input type="text" 
-                     id="c360-universal-input" 
-                     autocomplete="off" 
-                     spellcheck="false" 
-                     placeholder="Search..." 
-                     oninput="handleUniversal360Search(this.value)" 
-                     style="width: 100%; padding: 7px 32px 7px 32px; border-radius: 20px; border: 1.5px solid #67e8f9; font-size: 12px; font-weight: 700; outline: none; box-shadow: 0 3px 10px rgba(0,0,0,0.15); box-sizing: border-box; color: #0f172a; background: #ffffff;">
+       id="c360-universal-input" 
+       autocomplete="off" 
+       spellcheck="false" 
+       placeholder="Search by Account No, Meter No, Name, Mobile or Remark..." 
+       oninput="handleUniversal360Search(this.value)" 
+       style="width: 100%; padding: 14px 42px 14px 42px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.3); font-size: 14px; font-weight: 600; outline: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); box-sizing: border-box; color: #0f172a; background: #ffffff; transition: all 0.2s;">
               <i class="fa-solid fa-circle-xmark" id="c360-universal-clear" onclick="event.stopPropagation(); clearUniversal360Input();" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #94a3b8; cursor: pointer; display: none; z-index: 10001; pointer-events: auto;" title="Clear"></i>
             </div>
           </div>
@@ -3010,7 +3135,7 @@ table.data-grid {
               <i class="fa-solid fa-id-card-clip" style="font-size:20px; color:#38bdf8;"></i>
               <div>
                 <h4 style="margin:0; font-size:16px; font-weight:800; letter-spacing:0.4px;">Consumer 360 Details</h4>
-                <span id="c360-header-sub" style="font-size:11px; opacity:0.9; font-weight:600; color:#cbd5e1;">Account: Checking...</span>
+                <span id="c360-header-sub" style="font-size:11px; opacity:0.9; font-weight:600; color:#cbd5e1; display:block; max-width:600px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Account: Checking...</span>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -3392,7 +3517,7 @@ table.data-grid {
 
     <script>
       // 🟢 Google Apps Script का डिप्लॉयड Web App URL यहाँ पेस्ट करें
-      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzJ5KUUB0KSRmMr-ZEbNJR-g_P6ioTmYqRwH8KfyB3ifSqMI88ybms-sx67btzN62LqKA/exec";
+      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzImBPBJRgXTVCMg0q_98QB3ncrsS1qU8XUKSx5q04r823IqVgmMsxGhqE4claOORfY/exec";
 
       // 🟢 Missing Helper 1: Auto-Fit Columns Helper for all Excel Sheets
       function autoFitColumns(ws, dataArray) {
@@ -3680,7 +3805,7 @@ table.data-grid {
         }
       }
 
-      // 🟢 XSS & HTML Safe Escaper
+      // 🟢 XSS & HTML Safe Escaper (Including Backtick & Equals)
       function escapeHtml(str) {
         if (str === undefined || str === null) return "";
         return String(str)
@@ -3688,7 +3813,9 @@ table.data-grid {
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
+          .replace(/'/g, "&#039;")
+          .replace(/`/g, "&#096;")
+          .replace(/=/g, "&#061;");
       }
 function toProperCase(str) {
         if (!str || typeof str !== 'string') return str || "";
@@ -3783,6 +3910,42 @@ function toProperCase(str) {
       // 🚀 Filter Result Cache (avoid re-scanning entire database on same filters)
 window._filterCacheKey = "";
 window._filterCacheResult = null;
+
+// 🟢 Silent Auto-Sync Engine — Minimum 1 Hour Gap
+var LAST_SILENT_SYNC_KEY = "RMS_LAST_SILENT_SYNC_TS";
+var SILENT_SYNC_MIN_GAP_MS = 60 * 60 * 1000; // 1 Ghanta = 3,600,000 ms
+
+function canRunSilentSync() {
+  try {
+    var lastTs = parseInt(localStorage.getItem(LAST_SILENT_SYNC_KEY) || "0", 10);
+    if (!lastTs || isNaN(lastTs)) return true;
+    var elapsed = Date.now() - lastTs;
+    return elapsed >= SILENT_SYNC_MIN_GAP_MS;
+  } catch(e) {
+    return true;
+  }
+}
+
+function markSilentSyncCompleted() {
+  try {
+    localStorage.setItem(LAST_SILENT_SYNC_KEY, String(Date.now()));
+  } catch(e) {}
+}
+
+function getLastSilentSyncAgo() {
+  try {
+    var lastTs = parseInt(localStorage.getItem(LAST_SILENT_SYNC_KEY) || "0", 10);
+    if (!lastTs || isNaN(lastTs)) return "Never";
+    var elapsedMs = Date.now() - lastTs;
+    var mins = Math.floor(elapsedMs / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + " min ago";
+    var hrs = Math.floor(mins / 60);
+    return hrs + " hr ago";
+  } catch(e) {
+    return "Unknown";
+  }
+}
 
 var selectedDivisions = [];
       var selectedSubDivisions = [];
@@ -3993,7 +4156,17 @@ var selectedDivisions = [];
                 
                 var bar = document.getElementById('top-sync-bar');
                 if(bar) bar.style.display = "none";
+
+                // 🟢 SILENT AUTO-SYNC: Cache dikhne ke baad, agar 1 ghante ka gap ho gaya hai to background me refresh karein
+                if (canRunSilentSync()) {
+                  setTimeout(function() {
+                    runSilentBackgroundSync();
+                  }, 1500); // Cache render complete hone ke baad 1.5s baad
+                } else {
+                  console.log("Silent sync skipped — last sync " + getLastSilentSyncAgo());
+                }
               } else {
+                // 🟢 Koi cache nahi hai — pehla load hai. Normal sync dikhana zaroori hai.
                 loadCoreDatabasePacket(false);
               }
             };
@@ -4089,7 +4262,8 @@ var selectedDivisions = [];
 
       function copySyncLogToClipboard() {
         if (syncLogBuffer.length === 0) {
-          alert("कोई लॉग उपलब्ध नहीं है।");
+          if (typeof showToast === "function") showToast("कोई लॉग उपलब्ध नहीं है।", "info");
+          else alert("कोई लॉग उपलब्ध नहीं है।");
           return;
         }
         var text = syncLogBuffer.map(function(l) {
@@ -4129,6 +4303,7 @@ var selectedDivisions = [];
         var txt = document.getElementById('sync-text');
         var icon = document.getElementById('sync-live-icon');
         var pbar = document.getElementById('sync-slim-progress');
+        var srcBadge = document.getElementById('data-source-badge');
         if (!bar) return;
         bar.style.display = 'flex';
 
@@ -4139,6 +4314,11 @@ var selectedDivisions = [];
           bar.style.borderLeftColor = '#ef4444';
           if (icon) icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i>';
           if (txt) txt.style.color = '#f87171';
+          if (srcBadge) {
+            srcBadge.innerText = "SYNC FAILED";
+            srcBadge.style.background = "#ef4444";
+            srcBadge.style.color = "#ffffff";
+          }
         } else if (level === 'success') {
           bar.style.borderLeftColor = '#10b981';
           if (icon) icon.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#10b981;"></i>';
@@ -4148,6 +4328,11 @@ var selectedDivisions = [];
           bar.style.borderLeftColor = '#1a73e8';
           if (icon) icon.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" style="color:#38bdf8;"></i>';
           if (txt) txt.style.color = '#cbd5e1';
+          if (srcBadge) {
+            srcBadge.innerText = "SYNCING...";
+            srcBadge.style.background = "#f59e0b";
+            srcBadge.style.color = "#ffffff";
+          }
         }
       }
 
@@ -4292,9 +4477,19 @@ var selectedDivisions = [];
             packet.allSheetHeaders = originalSheetHeadersList;
 
             // 🟢 Data Download hote samay Google Sheet se Apps bhi sync karke Cache me save karein
-            if (typeof fetchExternalAppsFromSheet === "function") {
-              fetchExternalAppsFromSheet();
-            }
+if (typeof fetchExternalAppsFromSheet === "function") {
+  fetchExternalAppsFromSheet().then(function(syncedApps) {
+    if (showLog && syncedApps && syncedApps.length > 0) {
+      pushSyncLog('External apps synced: ' + syncedApps.length + ' apps found.', 'success');
+    }
+    // Agar Tools tab khula hai to turant refresh karein
+    if (currentActiveHubCategory === 'tools' && document.getElementById('hub-sub-view').style.display !== 'none') {
+      openHubCategory('tools', true);
+    }
+  }).catch(function(err) {
+    console.warn("External apps sync skipped:", err);
+  });
+}
 
             storeFastIndexedDB(packet, timeStr).catch(function(e) { console.log("IndexedDB Store Error:", e); });
 
@@ -4310,6 +4505,11 @@ var selectedDivisions = [];
               srcBadge.innerText = "LIVE (ONLINE)";
               srcBadge.style.background = "#10b981";
               srcBadge.style.color = "#ffffff";
+            }
+
+            // 🟢 Manual sync ke baad bhi 1-hour gap clock reset karein
+            if (typeof markSilentSyncCompleted === "function") {
+              markSilentSyncCompleted();
             }
             // 🟢 Home पर भी Timestamp Update करें
             var homeBadge = document.getElementById('hub-timestamp-badge');
@@ -4382,6 +4582,150 @@ var selectedDivisions = [];
             if (typeof hideGlobalSyncOverlay === 'function') {
               hideGlobalSyncOverlay(false);
             }
+          });
+      }
+
+      // ==========================================================
+      // 🟢 SILENT BACKGROUND SYNC ENGINE (No UI Blocking, No Sync Bar)
+      // ==========================================================
+      function runSilentBackgroundSync() {
+        // Agar already koi manual sync chal raha hai to skip
+        if (isSyncRunning) {
+          console.log("Silent sync skipped — another sync is running");
+          return;
+        }
+
+        // Agar offline hain to skip
+        if (!navigator.onLine) {
+          console.log("Silent sync skipped — offline");
+          return;
+        }
+
+        isSyncRunning = true;
+        console.log("Silent background sync started...");
+
+        var fetchUrl = APPS_SCRIPT_WEBAPP_URL + "?action=getInitialData";
+
+        fetch(fetchUrl, { redirect: 'follow', cache: 'no-store' })
+          .then(function(res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function(packet) {
+            if (!packet || packet.error) {
+              throw new Error(packet ? packet.error : "Server returned null");
+            }
+
+            // 🟢 Same processing logic as manual sync — but NO UI UPDATES
+            originalSheetHeadersList = packet.headers || packet.allSheetHeaders || [];
+            cachedReportsConfig = packet.reports || [];
+            window.cachedRdgMap = cachedRdgMap = packet.rdgMap || {};
+
+            window.fastSearchCache = null;
+            cachedDatabase = null;
+
+            if (packet.rows && packet.headers) {
+              var hdrs = packet.headers;
+              var hLen = hdrs.length;
+              var totalR = packet.rows.length;
+              cachedDatabase = new Array(totalR);
+              window.fastSearchCache = [];
+
+              for (var r = 0; r < totalR; r++) {
+                var rowArr = packet.rows[r];
+                var rObj = {};
+                var uMap = {};
+                var blob = "";
+
+                for (var c = 0; c < hLen; c++) {
+                  var k = hdrs[c];
+                  var val = rowArr[c] !== undefined && rowArr[c] !== null ? rowArr[c] : "";
+                  if (typeof val === "boolean") val = val ? "True" : "False";
+                  rObj[k] = val;
+                  var valStr = String(val).toUpperCase().trim();
+                  var cleanK = k.toUpperCase().trim();
+                  uMap[cleanK] = val;
+                  uMap[cleanK.replace(/[^A-Z0-9]/g, "")] = val;
+                  blob += valStr + " ";
+                }
+                rObj._uMap = uMap;
+                rObj._searchBlob = blob;
+                cachedDatabase[r] = rObj;
+              }
+            } else {
+              cachedDatabase = packet.rawDatabase || [];
+            }
+
+            var now = new Date();
+            var timeStr = now.toLocaleDateString('en-GB') + " " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+
+            // Save to IndexedDB
+            packet.rawDatabase = cachedDatabase;
+            packet.reports = cachedReportsConfig;
+            packet.allSheetHeaders = originalSheetHeadersList;
+
+            storeFastIndexedDB(packet, timeStr).catch(function(e) { 
+              console.log("Silent sync IndexedDB error:", e); 
+            });
+
+            // 🟢 Update timestamps in background (no visual changes to layout)
+            var timeBox = document.getElementById('update-timestamp-box');
+            var homeBadge = document.getElementById('hub-timestamp-badge');
+            var srcBadge = document.getElementById('data-source-badge');
+            var timeMsg = "Report Updated: " + timeStr;
+
+            if (timeBox) timeBox.innerText = timeMsg;
+            if (srcBadge) {
+              srcBadge.innerText = "LIVE (ONLINE)";
+              srcBadge.style.background = "#10b981";
+              srcBadge.style.color = "#ffffff";
+            }
+            if (homeBadge) {
+              homeBadge.innerHTML = '<i class="fa-solid fa-database" style="color: #2563eb;"></i> <span>' + timeMsg + '</span>';
+              homeBadge.style.background = "#dcfce7";
+              homeBadge.style.borderColor = "#86efac";
+              homeBadge.style.color = "#15803d";
+            }
+
+            // 🟢 Mark sync completed for 1-hour gap tracking
+            markSilentSyncCompleted();
+
+            // 🟢 Flush caches so next view uses fresh data
+            reportSummaryCache = {};
+            window._filterCacheKey = "";
+            window._filterCacheResult = null;
+            window.rawMasterReportBaseRows = null;
+
+            // 🟢 Don't disturb current view — only refresh if user is on a report table
+            var tableZone = document.getElementById('table-zone');
+            var homeZone = document.getElementById('home-view-zone');
+            var isOnHome = homeZone && homeZone.style.display !== 'none';
+
+            if (!isOnHome && activeReportMeta && tableZone && tableZone.style.display !== 'none') {
+              // User is viewing a report — silently re-process filters to reflect new data
+              if (typeof processClientFilterQuery === "function") {
+                processClientFilterQuery();
+              }
+            } else if (isOnHome) {
+              // User is on home — just update the KPI timestamp, no re-render
+              if (typeof syncHomeTimestampBadge === "function") {
+                syncHomeTimestampBadge();
+              }
+            }
+
+            isSyncRunning = false;
+            console.log("✓ Silent sync completed at " + timeStr + " (" + cachedDatabase.length + " records)");
+
+            // 🟢 Optional: Show a tiny non-intrusive toast (only if you want feedback)
+            // if (typeof showToast === "function") {
+            //   showToast("Data refreshed in background", "success", 2000);
+            // }
+
+          })
+          .catch(function(err) {
+            isSyncRunning = false;
+            console.warn("Silent sync failed:", err.message);
+            // 🟢 Don't update the last sync timestamp — so next app load will retry
           });
       }
 
@@ -4474,12 +4818,18 @@ var selectedDivisions = [];
           columns: "DIVISION, SUB DIVISION NAME, ACCOUNT NO, CONSUMER TYPE, METER TYPE (MAIN/POLE), CONSUMER-NAME, ADDRESS, LOAD IN KW, LAST MONTH METER NO., LAST MONTH METER MAKE, SITE METER NUMBER, SITE METER MAKE, EXCEPTION TYPE, SITE REMARK, IS MRI AVAILABLE, MR NAME, MR MOBILE NO."
         },
         {
-          id: "rpt_visited_mri_avail_but_not",
-          name: "VisiTed meters MRi Available But MRI Not Availble",
-          conditions: "",
-          columns: "DIVISION, SUB DIVISION NAME, ACCOUNT NO, CONSUMER TYPE, METER TYPE (MAIN/POLE), CONSUMER-NAME, ADDRESS, LOAD IN KW, LAST MONTH METER NO., LAST MONTH METER MAKE, SITE METER NUMBER, SITE METER MAKE, IS MRI AVAILABLE, INVENTIVE VISITED METER MRI AVAILABLE BY MTR NO., MR NAME, MR MOBILE NO."
-        }
-      ];
+  id: "rpt_visited_mri_avail_but_not",
+  name: "VisiTed meters MRi Available But MRI Not Availble",
+  conditions: "",
+  columns: "DIVISION, SUB DIVISION NAME, ACCOUNT NO, CONSUMER TYPE, METER TYPE (MAIN/POLE), CONSUMER-NAME, ADDRESS, LOAD IN KW, LAST MONTH METER NO., LAST MONTH METER MAKE, SITE METER NUMBER, SITE METER MAKE, IS MRI AVAILABLE, INVENTIVE VISITED METER MRI AVAILABLE BY MTR NO., MR NAME, MR MOBILE NO."
+},
+{
+  id: "rpt_independent_consumers",
+  name: "Independent Consumers Energy Report",
+  conditions: "",
+  columns: "DIVISION, ACCOUNT NO, CONSUMER-NAME, ADDRESS, LOAD IN KW, METER NO., METER MAKE, SITE REMARK, BILLING STATUS, MR NAME"
+}
+];
 
       
 
@@ -4506,14 +4856,12 @@ var selectedDivisions = [];
 
         // 🟢 Sub-folders से बाहर रखने के लिए Blocked ID / Name List
         var excludedFromSubfolders = [
-          "rpt_master_unbilled",
-          "rpt_dept_master",
-          "rpt_dept_master_data",
-          "rpt_field_exception_report",
-          "rpt_field_exception_rejection",
-          "rpt_indep_consumers",
-          "rpt_independent_consumers",
-          "rpt_pendency_remark",
+  "rpt_master_unbilled",
+  "rpt_dept_master",
+  "rpt_dept_master_data",
+  "rpt_field_exception_report",
+  "rpt_field_exception_rejection",
+  "rpt_pendency_remark",
           "rpt_mri_pending_all",
           "btn-analytics-dashboard",
           "btn-all-consumers-sidebar",
@@ -4536,9 +4884,9 @@ var selectedDivisions = [];
           var cleanName = (rpt.name || "").toUpperCase().replace(/[^A-Z0-9]/g, '');
 
           if (excludedFromSubfolders.includes(cleanId)) return true;
-          if (cleanName.includes("FIELDEXCEPTION") || cleanName.includes("REJECTION") || cleanName.includes("V131") || cleanName.includes("UNBILLEDMASTER") || cleanName.includes("MASTERDATAFORDEPARTMENT") || cleanName.includes("INDEPENDENTCONSUMER")) {
-            return true;
-          }
+          if (cleanName.includes("FIELDEXCEPTION") || cleanName.includes("REJECTION") || cleanName.includes("V131") || cleanName.includes("UNBILLEDMASTER") || cleanName.includes("MASTERDATAFORDEPARTMENT")) {
+  return true;
+}
           return false;
         }
 
@@ -4568,17 +4916,21 @@ var selectedDivisions = [];
           btn.innerHTML = '<i class="' + defaultIcon + '" style="color:' + border + '; flex-shrink: 0;"></i> <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + rpt.name + '</span>';
 
           btn.onclick = function(e) {
-            e.stopPropagation();
-            var sb = document.getElementById('mainSidebar');
-            if (sb && window.innerWidth <= 850) sb.classList.remove('open');
+    e.stopPropagation();
+    var sb = document.getElementById('mainSidebar');
+    if (sb && window.innerWidth <= 850) sb.classList.remove('open');
 
-            if (rpt.id === "rpt_mr_name_mismatch") {
-              loadMrMismatchLiveReport(rpt, this, border);
-            } else {
-              // 🟢 सब-टैब्स को बायपास करके स्वतंत्र रिपोर्ट व्यू में खोलें
-              selectReport(rpt, this, border);
-            }
-          };
+    if (rpt.id === "rpt_mr_name_mismatch") {
+      loadMrMismatchLiveReport(rpt, this, border);
+    } else if (rpt.id === "rpt_independent_consumers") {
+      downloadIndependentConsumersDirectExcel(rpt, this, border);
+    } else if (rpt.id === "rpt_duplicate_meter_conflict") {
+      runDuplicateMeterConflictFinder(e);
+    } else {
+      // 🟢 सब-टैब्स को बायपास करके स्वतंत्र रिपोर्ट व्यू में खोलें
+      selectReport(rpt, this, border);
+    }
+  };
           targetContainer.appendChild(btn);
         }
 
@@ -4659,7 +5011,8 @@ var selectedDivisions = [];
       // 🟢 Master Data ko turant bina kisi delay ke render karne ka fast engine
       function openMasterDataInstantly() {
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटाबेस अभी लोड हो रहा है, कृपया प्रतीक्षा करें...");
+          if (typeof showToast === "function") showToast("डेटाबेस अभी लोड हो रहा है, कृपया प्रतीक्षा करें...", "warning");
+          else alert("डेटाबेस अभी लोड हो रहा है, कृपया प्रतीक्षा करें...");
           return;
         }
 
@@ -4726,12 +5079,21 @@ var selectedDivisions = [];
       }
 
       function selectReport(rpt, element, borderCol, isBackNavigation) {
-        if (!rpt) return;
+    if (!rpt) return;
 
-        // 🟢 Mobile back button ke liye history record push karein
-        if (!isBackNavigation) {
-          history.pushState({ view: 'report', rptId: rpt.id, cat: currentActiveHubCategory }, '');
-        }
+    // 🟢 Independent Consumers Report ko direct Excel download se handle karein
+    if (rpt.id === "rpt_independent_consumers") {
+      if (!isBackNavigation) {
+        history.pushState({ view: 'report', rptId: rpt.id, cat: currentActiveHubCategory }, '');
+      }
+      downloadIndependentConsumersDirectExcel(rpt, element, borderCol);
+      return;
+    }
+
+    // 🟢 Mobile back button ke liye history record push karein
+    if (!isBackNavigation) {
+      history.pushState({ view: 'report', rptId: rpt.id, cat: currentActiveHubCategory }, '');
+    }
 
         // Agar direct main card (jaise Master Data) se aaye hain toh sub-category clear karein
         if (rpt.id === 'rpt_all_consumers') {
@@ -6685,7 +7047,8 @@ var selectedDivisions = [];
       function openConsumer360ByAccount(accountIdentifier, event) {
         if (event) event.stopPropagation();
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटाबेस लोड नहीं हुआ है!");
+          if (typeof showToast === "function") showToast("डेटाबेस लोड नहीं हुआ है!", "warning");
+          else alert("डेटाबेस लोड नहीं हुआ है!");
           return;
         }
 
@@ -6702,7 +7065,8 @@ var selectedDivisions = [];
         });
 
         if (!foundRow) {
-          alert("उपभोक्ता खाता संख्या [" + accountIdentifier + "] का रिकॉर्ड डेटाबेस में नहीं मिला!");
+          if (typeof showToast === "function") showToast("उपभोक्ता खाता संख्या [" + accountIdentifier + "] का रिकॉर्ड डेटाबेस में नहीं मिला!", "error");
+          else alert("उपभोक्ता खाता संख्या [" + accountIdentifier + "] का रिकॉर्ड डेटाबेस में नहीं मिला!");
           return;
         }
 
@@ -6758,7 +7122,7 @@ var selectedDivisions = [];
               }
             }
           }
-          return def || "-";
+          return def || "";
         };
 
         var toProp = function(str) {
@@ -7088,7 +7452,7 @@ var selectedDivisions = [];
               }
             }
           }
-          return def || "-";
+          return def || "";
         };
 
         var toProp = function(str) {
@@ -7273,7 +7637,7 @@ var selectedDivisions = [];
               }
             }
           }
-          return def || "-";
+          return def || "";
         };
 
         var toProp = function(str) {
@@ -7780,7 +8144,8 @@ window.addEventListener('click', function(event) {
       function saveMismatchSpecificColumns() {
         var rowObj = activeCurrentEditingRowObj;
         if (!rowObj) {
-          alert("कोई उपभोक्ता रिकॉर्ड चयनित नहीं है!");
+          if (typeof showToast === "function") showToast("कोई उपभोक्ता रिकॉर्ड चयनित नहीं है!", "warning");
+          else alert("कोई उपभोक्ता रिकॉर्ड चयनित नहीं है!");
           return;
         }
 
@@ -8721,7 +9086,8 @@ function toggleDarkModeTheme() {
                           : clientRenderedRows;
 
         if (!exportRows || exportRows.length === 0) {
-          alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
+          if (typeof showToast === "function") showToast("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!", "warning");
+          else alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
           return;
         }
 
@@ -8850,7 +9216,8 @@ function toggleDarkModeTheme() {
                           : clientRenderedRows;
 
         if (!exportRows || exportRows.length === 0) {
-          alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
+          if (typeof showToast === "function") showToast("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!", "warning");
+          else alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
           return;
         }
 
@@ -8905,7 +9272,8 @@ function toggleDarkModeTheme() {
 
           fetchPromise.then(function(res) {
             if (!res || !res.success) {
-              alert("Data fetch karne mein error: " + (res ? res.error : "Unknown error"));
+              if (typeof showToast === "function") showToast("Data fetch error: " + (res ? res.error : "Unknown error"), "error");
+              else alert("Data fetch karne mein error: " + (res ? res.error : "Unknown error"));
               toast.style.display = "none";
               return;
             }
@@ -8966,7 +9334,8 @@ function toggleDarkModeTheme() {
             toast.innerHTML = '<i class="fa-solid fa-circle-check me-2" style="color:#2ecc71;"></i> Master Data Excel download ho gayi!';
             setTimeout(function() { toast.style.display = "none"; }, 2500);
           }).catch(function(err) {
-            alert("Download error: " + err.message);
+            if (typeof showToast === "function") showToast("Download error: " + err.message, "error");
+            else alert("Download error: " + err.message);
             toast.style.display = "none";
           });
 
@@ -9195,13 +9564,15 @@ function toggleDarkModeTheme() {
       function downloadOnlySummaryPDF() {
 
         if (!clientRenderedRows || clientRenderedRows.length === 0) {
-          alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
+          if (typeof showToast === "function") showToast("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!", "warning");
+          else alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
           return;
         }
         
         var jsPDFObj = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : (typeof jsPDF !== "undefined" ? jsPDF : null);
         if (!jsPDFObj) {
-          alert("PDF लाइब्रेरी लोड नहीं हो सकी!");
+          if (typeof showToast === "function") showToast("PDF लाइब्रेरी लोड नहीं हो सकी!", "error");
+          else alert("PDF लाइब्रेरी लोड नहीं हो सकी!");
           return;
         }
 
@@ -9310,7 +9681,8 @@ function toggleDarkModeTheme() {
         calculateClassicPivotMatrix();
         var matrixTable = document.getElementById('matrix-pivot-table');
         if (!matrixTable || !matrixTable.rows || matrixTable.rows.length === 0) {
-          alert("समरी टेबल तैयार नहीं हो सकी!");
+          if (typeof showToast === "function") showToast("समरी टेबल तैयार नहीं हो सकी!", "error");
+          else alert("समरी टेबल तैयार नहीं हो सकी!");
           return;
         }
 
@@ -9467,7 +9839,8 @@ function toggleDarkModeTheme() {
             deferredPwaPrompt = null;
           });
         } else {
-          alert("ऐप इंस्टॉल करने के लिए ब्राउज़र के 3-डॉट मेनू में जाकर 'Add to Home screen' चुनें।");
+          if (typeof showToast === "function") showToast("ऐप इंस्टॉल करने के लिए ब्राउज़र के 3-डॉट मेनू में जाकर 'Add to Home screen' चुनें।", "info", 5000);
+          else alert("ऐप इंस्टॉल करने के लिए ब्राउज़र के 3-डॉट मेनू में जाकर 'Add to Home screen' चुनें।");
         }
       }
 
@@ -9506,7 +9879,8 @@ function toggleDarkModeTheme() {
 
       function openBulletinConfigModal() {
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
+          if (typeof showToast === "function") showToast("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!", "warning");
+          else alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
           return;
         }
         var modal = document.getElementById('bulletin-config-modal');
@@ -9549,7 +9923,8 @@ function toggleDarkModeTheme() {
       // 🟢 1-Click Matched Excel List Generator (Exact Synchronized with Override Counts)
       function executeBulletinListExcelDownload() {
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटा अभी लोड नहीं हुआ है!");
+          if (typeof showToast === "function") showToast("डेटा अभी लोड नहीं हुआ है!", "warning");
+          else alert("डेटा अभी लोड नहीं हुआ है!");
           return;
         }
 
@@ -9710,13 +10085,15 @@ function toggleDarkModeTheme() {
       }
         function generateDailyExecutiveSummaryPDF() {
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
+          if (typeof showToast === "function") showToast("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!", "warning");
+          else alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
           return;
         }
 
         var jsPDFObj = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : null;
         if (!jsPDFObj) {
-          alert("PDF लाइब्रेरी लोड नहीं हो सकी!");
+          if (typeof showToast === "function") showToast("PDF लाइब्रेरी लोड नहीं हो सकी!", "error");
+          else alert("PDF लाइब्रेरी लोड नहीं हो सकी!");
           return;
         }
 
@@ -10329,8 +10706,8 @@ function toggleDarkModeTheme() {
       function syncNavbarSearchToMain(val) {
         clearTimeout(navbarSearchTimeout);
         var query = String(val || "").trim().toUpperCase();
-        var clearBtn = document.getElementById('navbar-search-clear-btn');
-        if (clearBtn) clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+        // 🟢 Navbar search ab removed hai - ye block ab sirf backward compatibility ke liye hai
+// Agar future mein wapas add karna ho to yahan element ID check karein
 
         // यदि सर्च बॉक्स खाली कर दिया गया है
         if (query.length === 0) {
@@ -10368,7 +10745,8 @@ function toggleDarkModeTheme() {
           }
 
           if (globalMatches.length === 0) {
-            alert("पूरे डेटाबेस में [" + val + "] से संबंधित कोई उपभोक्ता नहीं मिला!");
+            if (typeof showToast === "function") showToast("पूरे डेटाबेस में [" + val + "] से संबंधित कोई उपभोक्ता नहीं मिला!", "info");
+            else alert("पूरे डेटाबेस में [" + val + "] से संबंधित कोई उपभोक्ता नहीं मिला!");
             return;
           }
 
@@ -10602,7 +10980,8 @@ function toggleDarkModeTheme() {
           if (isMobileCol && newVal !== "" && newVal !== "-") {
             var digits = newVal.replace(/[^0-9]/g, "");
             if (digits.length !== 10) {
-              alert("अमान्य मोबाइल नंबर! कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।");
+              if (typeof showToast === "function") showToast("अमान्य मोबाइल नंबर! कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।", "error");
+              else alert("अमान्य मोबाइल नंबर! कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।");
               tdElem.innerText = currentText;
               return;
             }
@@ -10618,9 +10997,16 @@ function toggleDarkModeTheme() {
               return String(u["ACCOUNT NO"] || u["ACCOUNT ID"] || "").padStart(10, '0') === accountNo;
             });
             if (row) {
-              row[columnName] = newVal;
-              if (row._uMap) row._uMap[columnName.toUpperCase().trim()] = newVal;
-            }
+  row[columnName] = newVal;
+  if (row._uMap) row._uMap[columnName.toUpperCase().trim()] = newVal;
+  
+  // 🟢 _searchBlob invalidate karein taaki search fresh ho
+  var freshBlob = "";
+  for (var sk in row) {
+    if (!sk.startsWith("_")) freshBlob += String(row[sk] || "").toUpperCase() + " ";
+  }
+  row._searchBlob = freshBlob;
+}
 
             // 2. clientRenderedRows को भी सिंक करें (Fixes Re-render Desync)
             if (clientRenderedRows && clientRenderedRows.length > 0) {
@@ -10663,6 +11049,36 @@ function toggleDarkModeTheme() {
         toast.style.display = "block";
         setTimeout(function(){ toast.style.display = "none"; }, 2000);
       }
+      // 🟢 Professional Toast Notification Engine
+function showToast(message, type, duration) {
+  type = type || 'info';  // info, success, warning, error
+  duration = duration || 3000;
+  
+  var colors = {
+    info:    { bg: '#eff6ff', border: '#3b82f6', text: '#1e40af', icon: 'fa-circle-info' },
+    success: { bg: '#f0fdf4', border: '#22c55e', text: '#15803d', icon: 'fa-circle-check' },
+    warning: { bg: '#fffbeb', border: '#f59e0b', text: '#92400e', icon: 'fa-triangle-exclamation' },
+    error:   { bg: '#fef2f2', border: '#ef4444', text: '#991b1b', icon: 'fa-circle-xmark' }
+  };
+  var c = colors[type] || colors.info;
+
+  var toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed; top:80px; right:20px; z-index:99999999; background:' + c.bg + '; border:1.5px solid ' + c.border + '; border-left:5px solid ' + c.border + '; color:' + c.text + '; padding:14px 20px; border-radius:10px; font-size:13px; font-weight:700; box-shadow:0 10px 32px rgba(0,0,0,0.15); max-width:400px; display:flex; align-items:center; gap:12px; font-family:"Plus Jakarta Sans",sans-serif; animation:toastSlideIn 0.3s ease-out;';
+  toast.innerHTML = '<i class="fa-solid ' + c.icon + '" style="font-size:20px; flex-shrink:0;"></i><span>' + escapeHtml(message) + '</span>';
+
+  if (!document.getElementById('toast-animation-style')) {
+    var style = document.createElement('style');
+    style.id = 'toast-animation-style';
+    style.textContent = '@keyframes toastSlideIn { from { transform: translateX(120%); opacity:0; } to { transform: translateX(0); opacity:1; } } @keyframes toastSlideOut { from { transform: translateX(0); opacity:1; } to { transform: translateX(120%); opacity:0; } }';
+    document.head.appendChild(style);
+  }
+
+  document.body.appendChild(toast);
+  setTimeout(function() {
+    toast.style.animation = 'toastSlideOut 0.3s ease-in forwards';
+    setTimeout(function() { toast.remove(); }, 300);
+  }, duration);
+}
 
       // 🟢 5. Column Resizing Engine
       function initColumnResize(th, resizer) {
@@ -10858,11 +11274,13 @@ function toggleDarkModeTheme() {
         var btn = document.getElementById('btn-process-match-data');
 
         if (primaryMatchJsonData.length === 0) {
-          alert("Kripya Primary File upload karein!");
+          if (typeof showToast === "function") showToast("Kripya Primary File upload karein!", "warning");
+          else alert("Kripya Primary File upload karein!");
           return;
         }
         if (secondaryMatchJsonData.length === 0) {
-          alert("Kripya Secondary File upload karein!");
+          if (typeof showToast === "function") showToast("Kripya Secondary File upload karein!", "warning");
+          else alert("Kripya Secondary File upload karein!");
           return;
         }
 
@@ -10870,7 +11288,8 @@ function toggleDarkModeTheme() {
         var selSecondaryRadio = document.querySelector('input[name="secondary_match_col"]:checked');
 
         if (!selPrimaryRadio || !selSecondaryRadio) {
-          alert("Dono files ke matching columns select karein!");
+          if (typeof showToast === "function") showToast("Dono files ke matching columns select karein!", "warning");
+          else alert("Dono files ke matching columns select karein!");
           return;
         }
 
@@ -11077,7 +11496,8 @@ function toggleDarkModeTheme() {
         var btnProcess = document.getElementById('btn-process-pendency');
 
         if (!fileInput.files || fileInput.files.length === 0) {
-          alert("Kripya kam se kam ek Excel ya CSV file chunein!");
+          if (typeof showToast === "function") showToast("Kripya kam se kam ek Excel ya CSV file chunein!", "warning");
+          else alert("Kripya kam se kam ek Excel ya CSV file chunein!");
           return;
         }
 
@@ -11428,7 +11848,8 @@ function toggleDarkModeTheme() {
 
       function downloadBulkUpdateTemplateExcel() {
         if (!activeReportMeta) {
-          alert("कृपया पहले साइड मेनू से कोई रिपोर्ट चुनें!");
+          if (typeof showToast === "function") showToast("कृपया पहले साइड मेनू से कोई रिपोर्ट चुनें!", "warning");
+          else alert("कृपया पहले साइड मेनू से कोई रिपोर्ट चुनें!");
           return;
         }
 
@@ -11502,7 +11923,8 @@ function toggleDarkModeTheme() {
         var statusDiv = document.getElementById('bulk-update-status-msg');
 
         if (!fileInput.files || fileInput.files.length === 0) {
-          alert("कृपया पहले Excel (.xlsx) फ़ाइल चुनें!");
+          if (typeof showToast === "function") showToast("कृपया पहले Excel (.xlsx) फ़ाइल चुनें!", "warning");
+          else alert("कृपया पहले Excel (.xlsx) फ़ाइल चुनें!");
           return;
         }
 
@@ -11821,7 +12243,8 @@ function toggleDarkModeTheme() {
         if (sb && sb.classList) sb.classList.remove('open');
 
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
+          if (typeof showToast === "function") showToast("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!", "warning");
+          else alert("डेटा अभी लोड नहीं हुआ है। कृपया पहले रिफ्रेश करें!");
           return;
         }
 
@@ -11977,9 +12400,10 @@ function toggleDarkModeTheme() {
   var sb = document.getElementById('mainSidebar');
   if (sb && sb.classList) sb.classList.remove('open');
 
-  var pass = prompt("⚠️ WARNING: Yeh process purane month ka data shift karega, field observations clean karega aur sabhi 9 upload sheets ko clear karega.\n\nContiniue karne ke liye 'RESET' type karein:");
+    var pass = prompt("⚠️ WARNING: Yeh process purane month ka data shift karega, field observations clean karega aur sabhi 9 upload sheets ko clear karega.\n\nContiniue karne liye 'RESET' type karein:");
   if (pass !== "RESET") {
-    alert("Process cancel kar diya gaya.");
+    if (typeof showToast === "function") showToast("Process cancel kar diya gaya.", "info");
+    else alert("Process cancel kar diya gaya.");
     return;
   }
 
@@ -12302,7 +12726,8 @@ function downloadCustomBulkTemplateExcel() {
   });
 
   if (selectedCols.length === 1) {
-    alert("कृपया कम से कम एक अतिरिक्त कॉलम चुनें जिसे आप अपडेट या डिलीट करना चाहते हैं!");
+    if (typeof showToast === "function") showToast("कृपया कम से कम एक अतिरिक्त कॉलम चुनें जिसे आप अपडेट या डिलीट करना चाहते हैं!", "warning");
+    else alert("कृपया कम से कम एक अतिरिक्त कॉलम चुनें जिसे आप अपडेट या डिलीट करना चाहते हैं!");
     return;
   }
 
@@ -12348,7 +12773,8 @@ async function executeCustomBulkUpdate() {
   var btn = document.getElementById('btn-run-custom-bulk');
 
   if (!fileInput.files || fileInput.files.length === 0) {
-    alert("कृपया पहले भरी हुई Excel फ़ाइल चुनें!");
+    if (typeof showToast === "function") showToast("कृपया पहले भरी हुई Excel फ़ाइल चुनें!", "warning");
+    else alert("कृपया पहले भरी हुई Excel फ़ाइल चुनें!");
     return;
   }
 
@@ -12876,7 +13302,8 @@ function processNewConsumerUpload() {
   var btn = document.getElementById('btn-process-new-consumer');
 
   if (!fileInput.files || fileInput.files.length === 0) {
-    alert("Kripya pehle Excel ya CSV file chunein!");
+    if (typeof showToast === "function") showToast("Kripya pehle Excel ya CSV file chunein!", "warning");
+    else alert("Kripya pehle Excel ya CSV file chunein!");
     return;
   }
 
@@ -12996,40 +13423,8 @@ function downloadNewConsumerLogExcel(logs) {
   var timeStamp = now.toLocaleDateString('en-GB').replace(/\//g, '-') + "_" + now.getHours() + "-" + now.getMinutes();
   XLSX.writeFile(wb, "New_Consumers_Execution_Log_" + timeStamp + ".xlsx");
 }
-// 🟢 Multi-Column Sorting Handler
-function handleTableSortColumn(colKey) {
-  if (currentSortColumn === colKey) {
-    currentSortDirection = (currentSortDirection === 'asc') ? 'desc' : 'asc';
-  } else {
-    currentSortColumn = colKey;
-    currentSortDirection = 'asc';
-  }
-
-  clientRenderedRows.sort(function(a, b) {
-    var valA = "";
-    var valB = "";
-    var uA = a._uMap || a;
-    var uB = b._uMap || b;
-
-    for (var k in uA) {
-      if (k.toUpperCase().trim() === colKey) { valA = String(uA[k] || "").trim(); break; }
-    }
-    for (var k2 in uB) {
-      if (k2.toUpperCase().trim() === colKey) { valB = String(uB[k2] || "").trim(); break; }
-    }
-
-    var numA = parseFloat(valA.replace(/[^0-9.-]/g, ""));
-    var numB = parseFloat(valB.replace(/[^0-9.-]/g, ""));
-
-    if (!isNaN(numA) && !isNaN(numB)) {
-      return (currentSortDirection === 'asc') ? (numA - numB) : (numB - numA);
-    }
-    return (currentSortDirection === 'asc') ? valA.localeCompare(valB) : valB.localeCompare(valA);
-  });
-
-  currentPageNumber = 1;
-  renderClientTable(activeTableHeadersList);
-}
+// 🟢 FIXED: Ye duplicate function remove kar diya gaya hai.
+// Pehle wala multi-column sort engine (Line ~4120) hi use hoga jo Shift+Click support karta hai.
 
 
 // ==========================================================
@@ -13436,22 +13831,50 @@ function closeExternalApp(id) {
 }
 
 function openXmlReaderToolApp(event) {
-  openExternalApp('https://script.google.com/macros/s/AKfycbwr7sE_PPlqZQfXwFjB6JmHokvtZTnP99X9BRa-kuq0VN-KSdXZkGNew-_OHTSQk63jiw/exec', 'XML Reader Tool', event);
+  getExternalAppsList().then(function(apps) {
+    var match = apps.find(function(a){ return a.name.toLowerCase().includes("xml"); });
+    if (match) {
+      openExternalApp(match.url, match.name, event);
+    } else {
+      // Fallback: LocalStorage cache check
+      var ls = localStorage.getItem(EXTERNAL_APPS_STORE_KEY);
+      if (ls) {
+        try {
+          var cached = JSON.parse(ls);
+          var cachedMatch = cached.find(function(a){ return a.name.toLowerCase().includes("xml"); });
+          if (cachedMatch) {
+            openExternalApp(cachedMatch.url, cachedMatch.name, event);
+            return;
+          }
+        } catch(e) {}
+      }
+      if (typeof showToast === "function") showToast("XML Reader Tool app 'External Apps Manager' mein add karein (top-right cubes icon).", "warning", 5000);
+      else alert("XML Reader Tool app 'External Apps Manager' mein add karein (top-right cubes icon).");
+    }
+  });
 }
 
 function openDailyDataUploadingApp(event) {
   getExternalAppsList().then(function(apps) {
-    var match = apps.find(function(a){ return a.name.includes("Daily Data"); });
-    var url = match ? match.url : 'https://script.google.com/macros/s/AKfycbx9iV-lk7j2OPAN6cGdXIVg-l54VqzsJWiUwT3J8iiWn0JyxM5KC8BxRDIOOIuraYWUrw/exec';
-    openExternalApp(url, 'Daily Data Uploading', event);
+    var match = apps.find(function(a){ return a.name && a.name.toLowerCase().includes("daily data"); });
+    if (match) {
+      openExternalApp(match.url, match.name, event);
+    } else {
+      if (typeof showToast === "function") showToast("Daily Data Uploading app 'External Apps Manager' mein add karein.", "warning", 5000);
+      else alert("Daily Data Uploading app 'External Apps Manager' mein add karein.");
+    }
   });
 }
 
 function openDynamicAnalyticsApp(event) {
   getExternalAppsList().then(function(apps) {
-    var match = apps.find(function(a){ return a.name.includes("Analytics"); });
-    var url = match ? match.url : 'https://script.google.com/macros/s/AKfycbzQeexHNJAqsdq2Y2xQ-FBwNh1E6amCr2p748MoE34RhydfbgRnZzKPsSD67RM9cH5iVw/exec';
-    openExternalApp(url, 'Analytics Dashboard', event);
+    var match = apps.find(function(a){ return a.name && a.name.toLowerCase().includes("analytics"); });
+    if (match) {
+      openExternalApp(match.url, match.name, event);
+    } else {
+      if (typeof showToast === "function") showToast("Analytics Dashboard app 'External Apps Manager' mein add karein.", "warning", 5000);
+      else alert("Analytics Dashboard app 'External Apps Manager' mein add karein.");
+    }
   });
 }
 
@@ -13464,7 +13887,69 @@ function hardResetLocalCache() {
 }
 
 function downloadTestDistSummaryPDF() {
-  alert("Field Exception Summary PDF तैयार हो रही है...");
+  if (!clientRenderedRows || clientRenderedRows.length === 0) {
+    alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है!");
+    return;
+  }
+  var jsPDFObj = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : null;
+  if (!jsPDFObj) { alert("PDF लाइब्रेरी लोड नहीं हो सकी!"); return; }
+
+  var doc = new jsPDFObj('l', 'pt', 'a4');
+  var today = new Date();
+  var dateStr = today.toLocaleDateString('en-GB').replace(/\//g, '-');
+
+  // Group by Division -> Category -> Remark
+  var tree = {};
+  clientRenderedRows.forEach(function(row) {
+    var u = row._uMap || row;
+    var div = String(u["DIVISION"] || "UNKNOWN").toUpperCase().trim();
+    var cat = String(row["EXCEPTION CATEGORY"] || u["EXCEPTION CATEGORY"] || "OTHER").trim();
+    var rem = String(row["REJECTION SUMMARY"] || u["REJECTION SUMMARY"] || "NO REMARK").trim();
+    if (!tree[div]) tree[div] = { total: 0, cats: {} };
+    tree[div].total++;
+    if (!tree[div].cats[cat]) tree[div].cats[cat] = { total: 0, rems: {} };
+    tree[div].cats[cat].total++;
+    tree[div].cats[cat].rems[rem] = (tree[div].cats[cat].rems[rem] || 0) + 1;
+  });
+
+  var body = [];
+  var grand = 0;
+  Object.keys(tree).sort().forEach(function(div) {
+    body.push([{ content: div, colSpan: 3, styles: { fillColor: [220, 230, 242], fontStyle: 'bold', halign: 'left' } }]);
+    Object.keys(tree[div].cats).sort().forEach(function(cat) {
+      var catNode = tree[div].cats[cat];
+      body.push([
+        { content: cat, rowSpan: Object.keys(catNode.rems).length, styles: { fillColor: [245, 247, 250], fontStyle: 'bold', halign: 'left' } },
+        { content: Object.keys(catNode.rems)[0], styles: { halign: 'left' } },
+        { content: String(catNode.rems[Object.keys(catNode.rems)[0]]), styles: { halign: 'center' } }
+      ]);
+      var remKeys = Object.keys(catNode.rems);
+      for (var i = 1; i < remKeys.length; i++) {
+        body.push([{ content: remKeys[i], styles: { halign: 'left' } }, { content: String(catNode.rems[remKeys[i]]), styles: { halign: 'center' } }]);
+      }
+      body.push([{ content: 'Sub Total (' + cat + ')', colSpan: 2, styles: { fillColor: [255, 252, 230], fontStyle: 'bold', halign: 'left' } }, { content: String(catNode.total), styles: { fillColor: [255, 252, 230], fontStyle: 'bold', halign: 'center' } }]);
+    });
+    body.push([{ content: 'Division Total (' + div + ')', colSpan: 2, styles: { fillColor: [235, 241, 250], fontStyle: 'bold', halign: 'left' } }, { content: String(tree[div].total), styles: { fillColor: [235, 241, 250], fontStyle: 'bold', halign: 'center' } }]);
+    grand += tree[div].total;
+  });
+  body.push([{ content: 'GRAND TOTAL', colSpan: 2, styles: { fillColor: [255, 229, 153], fontStyle: 'bold', halign: 'left', fontSize: 10 } }, { content: String(grand), styles: { fillColor: [255, 229, 153], fontStyle: 'bold', halign: 'center', fontSize: 10 } }]);
+
+  doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.setTextColor(11, 60, 93);
+  doc.text("Field Exception & Rejection Summary (" + dateStr + ")", 14, 22);
+
+  doc.autoTable({
+    head: [["Category", "Rejection Remark", "Count"]],
+    body: body,
+    startY: 30,
+    margin: { left: 14, right: 14 },
+    theme: 'grid',
+    styles: { fontSize: 8, cellPadding: 4, lineColor: [180, 190, 205], lineWidth: 0.4 },
+    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 9, halign: 'center' },
+    columnStyles: { 0: { cellWidth: 200 }, 1: { cellWidth: 400 }, 2: { cellWidth: 60 } }
+  });
+
+  applyPdfFooterPageNumbers(doc);
+  doc.save("Field Exception Summary " + dateStr + ".pdf");
 }
 // 🟢 Time-based Greeting & Sun/Moon Icon Engine
             // 🟢 Time-based Greeting & Sun/Moon Icon Engine
@@ -13494,7 +13979,10 @@ function downloadTestDistSummaryPDF() {
         var sourceBox = document.getElementById('update-timestamp-box');
         var homeBadge = document.getElementById('hub-timestamp-badge');
         if (sourceBox && homeBadge) {
-          homeBadge.innerText = sourceBox.innerText || "Report Updated: Checking...";
+          var baseText = sourceBox.innerText || "Report Updated: Checking...";
+          var lastSyncAgo = (typeof getLastSilentSyncAgo === "function") ? getLastSilentSyncAgo() : "";
+          var hint = lastSyncAgo && lastSyncAgo !== "Never" && lastSyncAgo !== "Unknown" ? ' <span style="opacity:0.65; font-weight:600;">(Last sync: ' + lastSyncAgo + ')</span>' : '';
+          homeBadge.innerHTML = '<i class="fa-solid fa-database" style="color: #2563eb;"></i> <span>' + baseText + hint + '</span>';
         }
       }
       // 🟢 हर 5 सेकंड में Home Timestamp Refresh (auto-sync)
@@ -14149,11 +14637,14 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
 
           // 🟢 Report ke naam ke hisaab se Unique Icon & Color Mapper Engine
           function getUniqueReportIconData(nameStr) {
-            var n = String(nameStr || "").toUpperCase();
+  var n = String(nameStr || "").toUpperCase();
 
-            if (n.includes("VISIT PENDING") || n.includes("PENDING VISIT")) {
-              return { icon: "fa-solid fa-person-walking-arrow-loop-left", color: "#f59e0b" };
-            }
+  if (n.includes("INDEPENDENT CONSUMER") || n.includes("INDEPENDENT")) {
+    return { icon: "fa-solid fa-plug-circle-check", color: "#8b5cf6" };
+  }
+  if (n.includes("VISIT PENDING") || n.includes("PENDING VISIT")) {
+    return { icon: "fa-solid fa-person-walking-arrow-loop-left", color: "#f59e0b" };
+  }
             if (n.includes("BILLED BUT BILL NOT AVAILABLE") || n.includes("NOT AVAILABLE")) {
               return { icon: "fa-solid fa-file-circle-xmark", color: "#ef4444" };
             }
@@ -14200,17 +14691,19 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
           }
 
           // 🟢 1. Pre-Feeded Reports (Built-in) जोड़ें (अब हर रिपोर्ट का Unique Icon)
-          codeBuiltinReports.forEach(function(rpt) {
-            var isMeterOnly = [
-              "rpt_mri_done_read_missing",
-              "rpt_mri_not_upload",
-              "rpt_load_survey_missing"
-            ].includes(rpt.id);
+codeBuiltinReports.forEach(function(rpt) {
+  var isMeterOnly = [
+    "rpt_mri_done_read_missing",
+    "rpt_mri_not_upload",
+    "rpt_load_survey_missing"
+  ].includes(rpt.id);
 
-            var actionFn = function() { selectReport(rpt, null, '#10b981'); };
-            if (rpt.id === "rpt_duplicate_meter_conflict") {
-              actionFn = function(e) { runDuplicateMeterConflictFinder(e); };
-            }
+  var actionFn = function() { selectReport(rpt, null, '#10b981'); };
+  if (rpt.id === "rpt_duplicate_meter_conflict") {
+    actionFn = function(e) { runDuplicateMeterConflictFinder(e); };
+  } else if (rpt.id === "rpt_independent_consumers") {
+    actionFn = function(e) { downloadIndependentConsumersDirectExcel(rpt, null, '#10b981'); };
+  }
 
             // 🟢 नाम से unique icon + color निकालें (Google Sheet reports की तरह)
             var iconMeta = getUniqueReportIconData(rpt.name);
@@ -14462,7 +14955,8 @@ function handleUniversal360Search(val) {
         var file = fileInput.files[0];
 
         if (!cachedDatabase || cachedDatabase.length === 0) {
-          alert("डेटाबेस अभी लोड नहीं हुआ है! कृपया कुछ सेकंड बाद पुनः प्रयास करें।");
+          if (typeof showToast === "function") showToast("डेटाबेस अभी लोड नहीं हुआ है! कृपया कुछ सेकंड बाद पुनः प्रयास करें।", "warning");
+          else alert("डेटाबेस अभी लोड नहीं हुआ है! कृपया कुछ सेकंड बाद पुनः प्रयास करें।");
           fileInput.value = '';
           return;
         }
@@ -14482,7 +14976,8 @@ function handleUniversal360Search(val) {
             var jsonData = XLSX.utils.sheet_to_json(firstSheet, { defval: "", raw: false });
 
             if (jsonData.length === 0) {
-              alert("अपलोड की गई Excel फ़ाइल खाली है!");
+              if (typeof showToast === "function") showToast("अपलोड की गई Excel फ़ाइल खाली है!", "error");
+              else alert("अपलोड की गई Excel फ़ाइल खाली है!");
               if (toast) toast.style.display = "none";
               fileInput.value = '';
               return;
@@ -14547,7 +15042,7 @@ function handleUniversal360Search(val) {
                     }
                   }
                 }
-                return def || "-";
+                return def || "";
               };
 
               var toProp = function(str) {
@@ -14624,7 +15119,8 @@ function handleUniversal360Search(val) {
             });
 
             if (compiledBulkRows.length <= 1) {
-              alert("अपलोड किए गए खातों में से कोई भी खाता डेटाबेस से मेल नहीं खाया!");
+              if (typeof showToast === "function") showToast("अपलोड किए गए खातों में से कोई भी खाता डेटाबेस से मेल नहीं खाया!", "warning");
+              else alert("अपलोड किए गए खातों में से कोई भी खाता डेटाबेस से मेल नहीं खाया!");
               if (toast) toast.style.display = "none";
               fileInput.value = '';
               return;
@@ -14692,7 +15188,8 @@ function handleUniversal360Search(val) {
             }
             fileInput.value = '';
           } catch(err) {
-            alert("फ़ाइल प्रोसेस करने में त्रुटि: " + err.message);
+            if (typeof showToast === "function") showToast("फ़ाइल प्रोसेस करने में त्रुटि: " + err.message, "error");
+            else alert("फ़ाइल प्रोसेस करने में त्रुटि: " + err.message);
             if (toast) toast.style.display = "none";
             fileInput.value = '';
           }
