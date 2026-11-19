@@ -961,19 +961,22 @@ table.data-grid {
         box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6);
       }
 
-      /* 🟢 Clean Fintech 360 Search View */
+      /* 🟢 Clean Fintech 360 Search View with Smooth Mobile & Desktop Scrolling */
       #home-view-zone.search-mode-active {
         justify-content: flex-start !important;
-        min-height: auto !important;
-        padding: 0 0 10px 0 !important;
+        min-height: 100% !important;
+        height: auto !important;
+        padding: 4px 0 35px 0 !important;
         align-items: stretch !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
       }
       #home-view-zone.search-mode-active #hub-main-view,
       #home-view-zone.search-mode-active #hub-sub-view {
         display: none !important;
       }
       #home-view-zone.search-mode-active #c360-hub-search-view {
-        padding: 0 16px !important;
+        padding: 0 12px 30px 12px !important;
         margin: 0 auto !important;
         display: flex !important;
         flex-direction: column !important;
@@ -981,6 +984,12 @@ table.data-grid {
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
+        overflow: visible !important;
+      }
+      #c360-search-results-box {
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 24px !important;
       }
       #home-view-zone.search-mode-active .hub-back-btn {
         margin: 0 0 6px 0 !important;
@@ -1302,15 +1311,24 @@ table.data-grid {
         box-shadow: 0 1px 3px rgba(0,0,0,0.06);
       }
 
-      /* Category Sub-items Overlay View */
+      /* Category Sub-items Overlay View with Full Bottom Scroll Clearance */
       .hub-subview-panel {
         display: none;
         width: 100%;
-        max-width: 1050px;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 14px 0 30px 0;
+        padding: 12px 10px 85px 10px;
         scroll-margin-top: 70px;
-        min-height: calc(100vh - 80px);
+        min-height: auto;
+        box-sizing: border-box;
+      }
+      .hub-welcome-panel.subview-active {
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        height: auto !important;
+        min-height: calc(100vh - 60px) !important;
+        overflow-y: visible !important;
+        padding-bottom: 60px !important;
       }
       .hub-back-btn {
         background: #f1f5f9;
@@ -1424,6 +1442,37 @@ table.data-grid {
       }
       .hub-sub-tile:hover .sub-tile-label {
         color: var(--primary);
+      }
+      /* 🌙 Dark Mode Fix for + Add New Web App Tile */
+      body.dark-mode .hub-sub-tile.add-app-tile {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, #1e222b 100%) !important;
+        border-color: #10b981 !important;
+      }
+      body.dark-mode .hub-sub-tile.add-app-tile .sub-tile-label {
+        color: #4ade80 !important;
+        font-weight: 800 !important;
+      }
+      body.dark-mode .hub-sub-tile.add-app-tile .sub-tile-icon-box {
+        background: rgba(16, 185, 129, 0.22) !important;
+        color: #4ade80 !important;
+      }
+
+      /* 🌙 Dark Mode High-Contrast Fix for All Pastel Badges/Pills in Data Tables */
+      body.dark-mode #data-table td span[style*="background"],
+      body.dark-mode table td span[style*="background"] {
+        color: #0f172a !important;
+        font-weight: 800 !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+      body.dark-mode #data-table td span[style*="background:#1e3a8a"],
+      body.dark-mode #data-table td span[style*="background: #1e3a8a"],
+      body.dark-mode #data-table td span[style*="background:#0b3c5d"],
+      body.dark-mode #data-table td span[style*="background: #0b3c5d"],
+      body.dark-mode #data-table td span[style*="background:#dc2626"],
+      body.dark-mode #data-table td span[style*="background: #dc2626"],
+      body.dark-mode #data-table td span[style*="background:#059669"],
+      body.dark-mode #data-table td span[style*="background: #059669"] {
+        color: #ffffff !important;
       }
       /* 🎬 EXTERNAL APP LOADING ANIMATIONS */
       @keyframes extSpinCW {
@@ -2761,24 +2810,17 @@ body.dark-mode table.data-grid tr:hover {
         </div>
 
         <!-- 🟢 Animated Consumer 360° Dedicated View Zone -->
-        <div id="c360-hub-search-view" style="display:none; width: 100%; max-width: 100%; margin: 0 auto; padding: 0 20px; flex-direction: column; align-items: stretch; box-sizing: border-box;">
-          <button class="hub-back-btn" onclick="returnToHubHome()" style="margin: 0 0 4px 0; padding: 6px 14px; font-size: 11.5px; align-self: flex-start;">
-            <i class="fa-solid fa-arrow-left"></i> Back to Main Hub
-          </button>
+        <div id="c360-hub-search-view" style="display:none; width: 100%; max-width: 100%; margin: 0 auto; padding: 0 12px; flex-direction: column; align-items: stretch; box-sizing: border-box;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+            <button class="hub-back-btn" onclick="returnToHubHome()" style="margin: 0; padding: 5px 12px; font-size: 11px;">
+              <i class="fa-solid fa-arrow-left"></i> Back to Main Hub
+            </button>
+            <span style="font-size: 10.5px; color: var(--text-muted); font-weight: 700;">Account / Meter / Name / Mobile / Remark</span>
+          </div>
           
-                    <div style="background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 50%, #06b6d4 100%); border-radius: 16px; padding: 20px 24px; box-shadow: 0 12px 32px rgba(79, 70, 229, 0.25); text-align: center; color: white; margin-bottom: 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span style="display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:12px; font-size:9.5px; font-weight:800;">
-                  <i class="fa-solid fa-bolt" style="color:#facc15;"></i> 360°
-                </span>
-                <span style="font-family: var(--font-brand); font-size: 13px; font-weight: 800; letter-spacing: 0.3px;">Consumer 360° Search</span>
-              </div>
-              <span style="font-size: 9.5px; opacity: 0.8; font-weight: 600;">Account / Meter / Name / Mobile / Remark</span>
-            </div>
-
-            <!-- 🔓 पूरी चौड़ाई वाला सर्च बार -->
-            <div style="position: relative; max-width: 100%; margin: 8px 0 0 0; z-index: 99999; pointer-events: auto;">
+          <div style="background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 50%, #06b6d4 100%); border-radius: 12px; padding: 10px 14px; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2); color: white; margin-bottom: 10px;">
+            <!-- 🔓 पतला (Slim) सर्च बार -->
+            <div style="position: relative; max-width: 100%; margin: 0; z-index: 99999; pointer-events: auto;">
               <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #1a73e8; pointer-events: none; z-index: 2;"></i>
               <input type="text" 
        id="c360-universal-input" 
@@ -2786,8 +2828,8 @@ body.dark-mode table.data-grid tr:hover {
        spellcheck="false" 
        placeholder="Search by Account No, Meter No, Name, Mobile or Remark..." 
        oninput="handleUniversal360Search(this.value)" 
-       style="width: 100%; padding: 14px 42px 14px 42px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.3); font-size: 14px; font-weight: 600; outline: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); box-sizing: border-box; color: #0f172a; background: #ffffff; transition: all 0.2s;">
-              <i class="fa-solid fa-circle-xmark" id="c360-universal-clear" onclick="event.stopPropagation(); clearUniversal360Input();" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #94a3b8; cursor: pointer; display: none; z-index: 10001; pointer-events: auto;" title="Clear"></i>
+       style="width: 100%; padding: 7px 34px 7px 34px; height: 34px; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.35); font-size: 12.5px; font-weight: 600; outline: none; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); box-sizing: border-box; color: #0f172a; background: #ffffff; transition: all 0.2s;">
+              <i class="fa-solid fa-circle-xmark" id="c360-universal-clear" onclick="event.stopPropagation(); clearUniversal360Input();" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #94a3b8; cursor: pointer; display: none; z-index: 10001; pointer-events: auto;" title="Clear"></i>
             </div>
           </div>
 
@@ -3175,23 +3217,23 @@ body.dark-mode table.data-grid tr:hover {
       <div id="consumer-360-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.75); z-index:9999999; justify-content:center; align-items:center; backdrop-filter:blur(4px); font-family:'Rajdhani', sans-serif;">
         <div style="background:white; width:95%; max-width:960px; max-height:92vh; border-radius:12px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.4); border: 2px solid #1a73e8;">
           
-          <!-- Header Banner -->
-          <div style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:white; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid #3b82f6;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <i class="fa-solid fa-id-card-clip" style="font-size:20px; color:#38bdf8;"></i>
-              <div>
-                <h4 style="margin:0; font-size:16px; font-weight:800; letter-spacing:0.4px;">Consumer 360 Details</h4>
-                <span id="c360-header-sub" style="font-size:11px; opacity:0.9; font-weight:600; color:#cbd5e1; display:block; max-width:600px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Account: Checking...</span>
+          <!-- Header Banner (Mobile & Desktop Responsive with Visible Excel & PDF Buttons) -->
+          <div style="background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color:white; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom: 2px solid #3b82f6;">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1 1 auto;">
+              <i class="fa-solid fa-id-card-clip" style="font-size:18px; color:#38bdf8; flex-shrink:0;"></i>
+              <div style="min-width:0; flex:1;">
+                <h4 style="margin:0; font-size:14.5px; font-weight:800; letter-spacing:0.3px;">Consumer 360 Details</h4>
+                <span id="c360-header-sub" style="font-size:10.5px; opacity:0.9; font-weight:600; color:#cbd5e1; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Account: Checking...</span>
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button onclick="downloadSingleConsumer360Excel()" class="btn-icon btn-excel" style="height:30px; font-size:11px; padding:0 10px;">
-                <i class="fa-solid fa-file-excel me-1"></i> Excel
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" onclick="downloadSingleConsumer360Excel()" class="btn-icon btn-excel" style="height:30px !important; min-height:30px !important; font-size:11px !important; padding:0 10px !important; display:inline-flex; align-items:center; gap:4px;">
+                <i class="fa-solid fa-file-excel"></i> Excel
               </button>
-              <button onclick="downloadSingleConsumer360PDF()" class="btn-icon btn-pdf" style="height:30px; font-size:11px; padding:0 10px;">
-                <i class="fa-solid fa-file-pdf me-1"></i> PDF
+              <button type="button" onclick="downloadSingleConsumer360PDF()" class="btn-icon btn-pdf" style="height:30px !important; min-height:30px !important; font-size:11px !important; padding:0 10px !important; display:inline-flex; align-items:center; gap:4px;">
+                <i class="fa-solid fa-file-pdf"></i> PDF
               </button>
-              <span onclick="closeConsumer360Modal()" style="font-size:26px; cursor:pointer; font-weight:bold; line-height:1; margin-left:8px;">&times;</span>
+              <span onclick="closeConsumer360Modal()" style="font-size:24px; cursor:pointer; font-weight:bold; line-height:1; padding:0 4px;">&times;</span>
             </div>
           </div>
 
@@ -3563,7 +3605,7 @@ body.dark-mode table.data-grid tr:hover {
 
     <script>
       // 🟢 Google Apps Script का डिप्लॉयड Web App URL यहाँ पेस्ट करें
-      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzImBPBJRgXTVCMg0q_98QB3ncrsS1qU8XUKSx5q04r823IqVgmMsxGhqE4claOORfY/exec";
+      var APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzZ6Sp1n0tOwirVhZIs5LdG11ArBojyN4FdtbGXzoLlnlxJ8GBIFGsDc_hk2p8HhbmaiA/exec";
 
       // 🟢 Missing Helper 1: Auto-Fit Columns Helper for all Excel Sheets
       function autoFitColumns(ws, dataArray) {
@@ -4796,36 +4838,12 @@ if (typeof fetchExternalAppsFromSheet === "function") {
       }
 
       var codeBuiltinReports = [
-        {
-          id: "rpt_main_pole_revisit",
-          name: "Main and Pole Exception (For Revisit)",
-          conditions: "",
-          columns: "ACCOUNT_NO, FROM_DATE, TO_DATE, USER_CODE, REASON, CONSUMER NAME, ADDRESS, LAST MONTH METER NUMBER, LAST MONTH METER MAKE, FINAL VISITED METER NUMBER, FINAL VISITED METER MAKE, EXCEPTION TYPE, SITE REMARK, CONSUMER TYPE, MR NAME"
-        },
-        {
-          id: "rpt_duplicate_meter_conflict",
-          name: "Duplicate Meter Serial & Account Conflict",
-          conditions: "",
-          columns: "Sr.No., Duplicate Meter No., Total Conflicts, Division, Account No, Consumer Name, Found In Meter Column, Conflict Status"
-        },
-        {
-          id: "rpt_mri_done_read_missing",
-          name: "MRI Done But Read Missing (Main/Pole)",
-          conditions: "",
-          columns: "DIVISION, VISIT LAST MONTH, ACCOUNT NO, CONSUMER-NAME, LAST MONTH FINAL MM NO., IS MRI AVAILABLE (MAIN METER), LAST MONTH FINAL PM NO., IS MRI AVAILABLE (POLE METER)"
-        },
-        {
-          id: "rpt_mri_not_upload",
-          name: "Main & Pole MRI Done But File Not Upload",
-          conditions: "",
-          columns: "METER SCOPE, DIVISION, VISIT LAST MONTH, ACCOUNT NO, CONSUMER-NAME, LAST MONTH FINAL MM NO., EXCEPTION TYPE (MAIN METER), IS MRI AVAILABLE (MAIN METER), LAST MONTH FINAL PM NO., EXCEPTION TYPE (POLE METER), IS MRI AVAILABLE (POLE METER)"
-        },
-        {
-          id: "rpt_load_survey_missing",
-          name: "Load Survey Missing (Main/Pole)",
-          conditions: "",
-          columns: "METER SCOPE, DIVISION, VISIT LAST MONTH, ACCOUNT NO, CONSUMER-NAME, LAST MONTH FINAL MM NO., IS MRI AVAILABLE (MAIN METER), IS LOAD SURVAY AVAILBLE (MAIN MTR), LAST MONTH FINAL PM NO., IS MRI AVAILABLE (POLE METER), IS LOAD SURVAY AVAILBLE (Pole Mtr)"
-        },
+{
+  id: "rpt_duplicate_meter_conflict",
+  name: "Duplicate Meter Serial & Account Conflict",
+  conditions: "",
+  columns: "CONFLICT TYPE, METER NO., METER SCOPE, ACCOUNT NO, CONSUMER-NAME, DIVISION, SUB DIVISION NAME, ADDRESS, LOAD IN KW, EXCEPTION TYPE, SITE REMARK, BILLING STATUS, VISIT LAST MONTH"
+},
         
         {
           id: "rpt_main_pend_pole_no",
@@ -4874,6 +4892,12 @@ if (typeof fetchExternalAppsFromSheet === "function") {
   name: "Independent Consumers Energy Report",
   conditions: "",
   columns: "DIVISION, ACCOUNT NO, CONSUMER-NAME, ADDRESS, LOAD IN KW, METER NO., METER MAKE, SITE REMARK, BILLING STATUS, MR NAME"
+},
+{
+  id: "rpt_load_survey_comparison",
+  name: "Load Survey Comparison (Main & Pole 3-Month Audit)",
+  conditions: "",
+  columns: "Report Month Year, METER SCOPE, DIVISION, SUB DIVISION NAME, ACCOUNT NO, CONSUMER-NAME, LOAD IN KW, METER NO., CURRENT MRI, CURRENT LOAD SURVEY, LAST MONTH MRI, LAST MONTH LOAD SURVEY, LAST 2 MONTH MRI, LAST 2 MONTH LOAD SURVEY, REMARK, MR NAME"
 }
 ];
 
@@ -5341,6 +5365,196 @@ if (typeof fetchExternalAppsFromSheet === "function") {
           if (counterBadge) counterBadge.innerText = "Total: " + clientRenderedRows.length;
           document.getElementById('table-zone').style.display = 'flex';
           renderClientTable(configCols);
+          return;
+        }
+
+        // 🟢 NEW REPORT: Load Survey Comparison (Main & Pole 3-Month Audit)
+        if (activeReportMeta && activeReportMeta.id === "rpt_load_survey_comparison") {
+          function isBoolTrue(val) {
+            if (val === true || val === 1) return true;
+            var s = String(val || "").trim().toUpperCase();
+            return s === "TRUE" || s === "YES" || s === "1" || s === "Y";
+          }
+
+          function isSurveyFalseOrBlank(val) {
+            if (val === false || val === 0) return true;
+            var s = String(val || "").trim().toUpperCase();
+            return s === "" || s === "FALSE" || s === "NO" || s === "0" || s === "N" || s === "-" || s === "BLANK" || s === "NAN" || s === "NULL";
+          }
+
+          function getFuzzyVal(uMap, candidates) {
+            for (var i = 0; i < candidates.length; i++) {
+              var target = candidates[i].replace(/[^A-Z0-9]/gi, "").toUpperCase();
+              for (var k in uMap) {
+                if (k.replace(/[^A-Z0-9]/gi, "").toUpperCase() === target) {
+                  var v = uMap[k];
+                  if (v !== undefined && v !== null && String(v).trim() !== "") return v;
+                }
+              }
+            }
+            return "";
+          }
+
+          var compRows = [];
+          var dbLen = cachedDatabase.length;
+
+          // 🟢 Current Month & Year (e.g., "November 2026")
+          var monthFullNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+          var nowDt = new Date();
+          var reportMonthYearStr = monthFullNames[nowDt.getMonth()] + " " + nowDt.getFullYear();
+
+          for (var rIdx = 0; rIdx < dbLen; rIdx++) {
+            var rawRow = cachedDatabase[rIdx];
+            if (!rawRow) continue;
+            var u = rawRow._uMap || rawRow || {};
+
+            if (searchQuery !== "" && rawRow._searchBlob && !rawRow._searchBlob.includes(searchQuery)) continue;
+
+            var dVal = String(u["DIVISION"] || "").toUpperCase().trim();
+            var sdVal = String(u["SUB DIVISION NAME"] || u["SUB DIVISION"] || u["SUBDIVISION"] || "").toUpperCase().trim();
+            var ctVal = String(u["CONSUMER TYPE"] || "").toUpperCase().trim();
+            var mrVal = String(u["VISIT LAST MONTH"] || u["MR NAME"] || "").toUpperCase().trim();
+            var catVal = String(u["CONSUMER CATOGARY"] || u["CONSUMER CATEGORY"] || u["TARIFF"] || "").toUpperCase().trim();
+            var grpVal = String(u["LOAD GROUP (5-10-50)"] || u["LOAD GROUP"] || "").toUpperCase().replace(/\s+/g, '');
+
+            if (selectedDivisions.length > 0 && !selectedDivisions.includes(dVal)) continue;
+            if (selectedSubDivisions.length > 0 && !selectedSubDivisions.includes(sdVal)) continue;
+            if (selectedConsumerTypes.length > 0 && !selectedConsumerTypes.includes(ctVal)) continue;
+            if (selectedTypes.length > 0 && !selectedTypes.includes(catVal)) continue;
+            if (selectedReaders.length > 0 && !selectedReaders.includes(mrVal)) continue;
+            if (selectedGroups.length > 0 && !selectedGroups.some(function(g){ return grpVal.includes(g.replace(/\s+/g, '').toUpperCase()); })) continue;
+
+            var loadKw = parseFloat(String(u["LOAD IN KW"] || u["LOAD_KW"] || "0").replace(/[^0-9.-]/g, "")) || 0;
+            var displayMr = String(u["VISIT LAST MONTH"] || u["MR NAME"] || "-").trim();
+
+            // ---------------- 1. MAIN METER STRICT 3-MONTH MISSING AUDIT ----------------
+            var mCurMri = getFuzzyVal(u, ["IS MRI AVAILABLE (MAIN METER)"]);
+            var mCurSurv = getFuzzyVal(u, ["IS LOAD SURVAY AVAILBLE (MAIN MTR)", "IS LOAD SURVEY AVAILABLE (MAIN METER)"]);
+
+            var mLast1Mri = getFuzzyVal(u, ["LAST MONTH MRI (MAIN MTR)", "IS LAST MONTH MRI AVAILABLE (MAIN MTR)", "LAST MONTH MAIN MRI"]);
+            var mLast1Surv = getFuzzyVal(u, ["IS LOAD SURVAY AVAILBLE (MAIN MTR) LAST MONTH", "IS LOAD SURVEY AVAILABLE (MAIN MTR) LAST MONTH"]);
+
+            var mLast2Mri = getFuzzyVal(u, ["LAST 2 MONTH MRI AVAILABLE (MAIN METER)", "LAST 2 MONTH MAIN MRI"]);
+            var mLast2Surv = getFuzzyVal(u, ["IS LOAD SURVAY AVAILBLE (MAIN MTR) LAST 2 MONTH", "IS LOAD SURVEY AVAILABLE (MAIN MTR) LAST 2 MONTH"]);
+
+            // तीनों महीनों में MRI = True हो और तीनों में Load Survey = False/Blank हो
+            var isMain3MonthMissing = (
+              isBoolTrue(mCurMri) && isSurveyFalseOrBlank(mCurSurv) &&
+              isBoolTrue(mLast1Mri) && isSurveyFalseOrBlank(mLast1Surv) &&
+              isBoolTrue(mLast2Mri) && isSurveyFalseOrBlank(mLast2Surv)
+            );
+
+            if (isMain3MonthMissing) {
+              var mObj = Object.assign({}, rawRow);
+              mObj["Report Month Year"] = reportMonthYearStr;
+              mObj["METER SCOPE"] = "MAIN";
+              mObj["METER NO."] = String(u["LAST MONTH FINAL MM NO."] || u["FINAL VISITED MAIN METER NUMBER"] || "-").trim();
+              mObj["CURRENT MRI"] = "True";
+              mObj["CURRENT LOAD SURVEY"] = "False";
+              mObj["LAST MONTH MRI"] = "True";
+              mObj["LAST MONTH LOAD SURVEY"] = "False";
+              mObj["LAST 2 MONTH MRI"] = "True";
+              mObj["LAST 2 MONTH LOAD SURVEY"] = "False";
+              mObj["REMARK"] = "No Load Survey From 3 Months";
+              mObj["MR NAME"] = displayMr;
+
+              var mUMap = Object.assign({}, u);
+              for (var mk in mObj) { mUMap[mk.toUpperCase().trim()] = mObj[mk]; }
+              mObj._uMap = mUMap;
+              compRows.push(mObj);
+            }
+
+            // ---------------- 2. POLE METER STRICT 3-MONTH MISSING AUDIT (SMART KEYWORD MATCH) ----------------
+            function findByKeywords(uMap, mustHaveArr, mustNotHaveArr) {
+              for (var key in uMap) {
+                var norm = key.toUpperCase().replace(/[^A-Z0-9]/g, "");
+                var ok = mustHaveArr.every(function(kw) { return norm.includes(kw); });
+                var bad = (mustNotHaveArr || []).some(function(nkw) { return norm.includes(nkw); });
+                if (ok && !bad) {
+                  var val = uMap[key];
+                  if (val !== undefined && val !== null && String(val).trim() !== "") return val;
+                }
+              }
+              return "";
+            }
+
+            // 🟢 सटीक Google Sheet हेडर नामों के अनुसार Pole Meter 3-Month Columns
+            var pCurMri = u["IS MRI AVAILABLE (POLE METER)"] || "";
+            var pCurSurv = u["IS LOAD SURVAY AVAILBLE (POLE MTR)"] || u["IS LOAD SURVAY AVAILBLE (Pole Mtr)"] || "";
+
+            var pLast1Mri = u["LAST MONTH MRI (POLE MTR)"] || "";
+            var pLast1Surv = u["IS LOAD SURVAY AVAILBLE (POLE MTR) LAST MONTH"] || u["IS LOAD SURVAY AVAILBLE (Pole Mtr) Last Month"] || "";
+
+            var pLast2Mri = u["LAST MONTH MRI AVAILABLE (POLE MTR)"] || u["LAST 2 MONTH MRI AVAILABLE (POLE METER)"] || "";
+            var pLast2Surv = u["IS LOAD SURVAY AVAILBLE (POLE MTR) LAST 2 MONTH"] || u["IS LOAD SURVAY AVAILBLE (Pole Mtr) Last 2 Month"] || "";
+
+            var rawPoleNo = String(getFuzzyVal(u, [
+              "LAST MONTH FINAL PM NO.",
+              "FINAL VISITED POLE METER NO.",
+              "FINAL VISITED POLE METER NUMBER",
+              "APPSHEET VISIT POLE METER NUMBER",
+              "FIELD METER NUMBER (POLE)",
+              "SAI PORTAL POLE MTR NO."
+            ]) || "").trim().toUpperCase();
+
+            var hasValidPoleMtr = (
+              rawPoleNo !== "" &&
+              rawPoleNo !== "-" &&
+              rawPoleNo !== "0" &&
+              rawPoleNo !== "NAN" &&
+              rawPoleNo !== "NULL" &&
+              !rawPoleNo.includes("NO METER") &&
+              !rawPoleNo.includes("NOT FOUND") &&
+              !rawPoleNo.includes("NA")
+            );
+
+            // तीनों महीनों में Pole MRI = True हो और तीनों में Pole Load Survey = False/Blank हो
+            var isPole3MonthMissing = (
+              isBoolTrue(pCurMri) && isSurveyFalseOrBlank(pCurSurv) &&
+              isBoolTrue(pLast1Mri) && isSurveyFalseOrBlank(pLast1Surv) &&
+              isBoolTrue(pLast2Mri) && isSurveyFalseOrBlank(pLast2Surv)
+            );
+
+            if (isPole3MonthMissing) {
+              var pObj = Object.assign({}, rawRow);
+              pObj["Report Month Year"] = reportMonthYearStr;
+              pObj["METER SCOPE"] = "POLE";
+              pObj["METER NO."] = hasValidPoleMtr ? rawPoleNo : "-";
+              pObj["CURRENT MRI"] = "True";
+              pObj["CURRENT LOAD SURVEY"] = "False";
+              pObj["LAST MONTH MRI"] = "True";
+              pObj["LAST MONTH LOAD SURVEY"] = "False";
+              pObj["LAST 2 MONTH MRI"] = "True";
+              pObj["LAST 2 MONTH LOAD SURVEY"] = "False";
+              pObj["REMARK"] = "No Load Survey From 3 Months";
+              pObj["MR NAME"] = displayMr;
+
+              var pUMap = Object.assign({}, u);
+              for (var pk in pObj) { pUMap[pk.toUpperCase().trim()] = pObj[pk]; }
+              pObj._uMap = pUMap;
+              compRows.push(pObj);
+            }
+          }
+
+          clientRenderedRows = compRows;
+          window.rawMasterReportBaseRows = clientRenderedRows.slice();
+
+          if (document.getElementById('table-loader')) document.getElementById('table-loader').style.display = 'none';
+          var counterBadge = document.getElementById('report-live-counter');
+          if (counterBadge) {
+            counterBadge.innerText = "Total: " + clientRenderedRows.length;
+            counterBadge.style.background = "#4f46e5";
+          }
+
+          var compCols = [
+            "Report Month Year", "METER SCOPE", "DIVISION", "SUB DIVISION NAME", "ACCOUNT NO", "CONSUMER-NAME", "LOAD IN KW",
+            "METER NO.", "CURRENT MRI", "CURRENT LOAD SURVEY", "LAST MONTH MRI", "LAST MONTH LOAD SURVEY",
+            "LAST 2 MONTH MRI", "LAST 2 MONTH LOAD SURVEY", "REMARK", "MR NAME"
+          ];
+
+          buildUniversalSubSheetTabs();
+          document.getElementById('table-zone').style.display = 'flex';
+          renderClientTable(compCols);
           return;
         }
 
@@ -9633,6 +9847,88 @@ function toggleDarkModeTheme() {
         var titleElem = document.getElementById('active-report-title');
         var rName = titleElem ? titleElem.innerText.trim() : (activeReportMeta ? activeReportMeta.name : "Report");
 
+        // 🟢 ROUTE 0: NO LOAD SURVEY FROM 3 MONTHS — DIVISION-WISE SUMMARY PDF
+        if (activeReportMeta && activeReportMeta.id === "rpt_load_survey_comparison") {
+          var doc = new jsPDFObj('l', 'pt', 'a4');
+          var monthFullNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+          var nowDt = new Date();
+          var reportMonthYearStr = monthFullNames[nowDt.getMonth()] + " " + nowDt.getFullYear();
+
+          var divMap = {};
+          clientRenderedRows.forEach(function(r) {
+            var u = r._uMap || r;
+            var div = String(u["DIVISION"] || "UNKNOWN").toUpperCase().trim();
+            if (!divMap[div]) divMap[div] = { main3M: 0, pole3M: 0 };
+            if (r["METER SCOPE"] === "POLE") divMap[div].pole3M++;
+            else divMap[div].main3M++;
+          });
+
+          var bodyRows = [];
+          var gtMain = 0, gtPole = 0;
+
+          Object.keys(divMap).sort().forEach(function(div, idx) {
+            var d = divMap[div];
+            gtMain += d.main3M;
+            gtPole += d.pole3M;
+            bodyRows.push([
+              idx + 1,
+              reportMonthYearStr,
+              div,
+              d.main3M,
+              d.pole3M,
+              (d.main3M + d.pole3M),
+              "No Load Survey From 3 Months"
+            ]);
+          });
+
+          bodyRows.push([
+            "",
+            "",
+            "GRAND TOTAL",
+            gtMain,
+            gtPole,
+            (gtMain + gtPole),
+            "No Load Survey From 3 Months"
+          ]);
+
+          doc.setFontSize(12);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(11, 60, 93);
+          doc.text("Division Wise Summary - No Load Survey From 3 Months (" + reportMonthYearStr + ")", 14, 24);
+
+          doc.autoTable({
+            head: [[
+              "Sr.No.", "Report Month Year", "Division Name",
+              "Main Meter (3 Months Missing)", "Pole Meter >=10 kW (3 Months Missing)",
+              "Total (Main + Pole)", "Remark"
+            ]],
+            body: bodyRows,
+            startY: 34,
+            margin: { left: 14, right: 14 },
+            theme: 'grid',
+            styles: { fontSize: 9, halign: 'center', valign: 'middle', cellPadding: 6, lineColor: [180, 190, 205], lineWidth: 0.45 },
+            headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.8 },
+            didParseCell: function(data) {
+              if (data.row.section === 'body') {
+                if (data.column.index === 2) {
+                  data.cell.styles.halign = 'left';
+                  data.cell.styles.fontStyle = 'bold';
+                }
+                if (data.row.index === bodyRows.length - 1) {
+                  data.cell.styles.fillColor = [254, 240, 138];
+                  data.cell.styles.textColor = [0, 0, 0];
+                  data.cell.styles.fontStyle = 'bold';
+                  data.cell.styles.fontSize = 9.5;
+                }
+              }
+            }
+          });
+
+          applyPdfFooterPageNumbers(doc);
+          doc.save("No Load Survey From 3 Months Summary " + dateString + ".pdf");
+          return;
+        }
+
         // 🟢 ROUTE 1: UNIVERSAL PRE-FEEDED MATRIX REPORTS (Revisit & All Built-in Matrix Reports)
         var isPrefeedMatrixRpt = activeReportMeta && (
           codeBuiltinReports.some(function(b){ return b.id === activeReportMeta.id; }) &&
@@ -12743,7 +13039,11 @@ var customBulkAllowedColumns = [
   "LAST 2 MONTHS SITE REMARK",
   "LAST 2 MONTH MRI AVAILABLE (MAIN METER)",
   "LAST 2 MONTH POLE SITE REMARK",
-  "LAST MONTH MRI AVAILABLE (POLE MTR)"
+  "LAST MONTH MRI AVAILABLE (POLE MTR)",
+  "IS LOAD SURVAY AVAILBLE (MAIN Mtr) Last Month",
+  "IS LOAD SURVAY AVAILBLE (MAIN Mtr) Last 2 Month",
+  "IS LOAD SURVAY AVAILBLE (Pole Mtr) Last Month",
+  "IS LOAD SURVAY AVAILBLE (Pole Mtr) Last 2 Month"
 ];
 
 var isBulkModalMinimized = false;
@@ -14184,6 +14484,7 @@ function downloadTestDistSummaryPDF() {
         if (homeZone) {
           homeZone.style.display = 'flex';
           homeZone.classList.remove('search-mode-active');
+          homeZone.classList.remove('subview-active');
         }
         if (mainHub) mainHub.style.display = 'flex';
         if (subHub) subHub.style.display = 'none';
@@ -14311,6 +14612,7 @@ function renderHubSubTiles(items, subGrid) {
     tile.style.position = 'relative';
 
     if (it.isAddTile) {
+      tile.classList.add('add-app-tile');
       tile.style.borderStyle = 'dashed';
       tile.style.borderWidth = '2.5px';
       tile.style.background = 'linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)';
@@ -14776,15 +15078,20 @@ var currentActiveHubCategory = null; // 🟢 Yaad rakhega ki abhi konsa category
           history.pushState({ view: 'category', catKey: catKey }, '');
         }
 
+        var homeZone = document.getElementById('home-view-zone');
         var mainHub = document.getElementById('hub-main-view');
         var subHub = document.getElementById('hub-sub-view');
         var subTitle = document.getElementById('hub-sub-title');
         var subGrid = document.getElementById('hub-sub-grid');
         if (!subHub || !subGrid) return;
 
+        if (homeZone) homeZone.classList.add('subview-active');
         mainHub.style.display = 'none';
         subHub.style.display = 'block';
         subGrid.innerHTML = '';
+
+        var appCont = document.querySelector('.app-container');
+        if (appCont) appCont.scrollTop = 0;
 
         var items = [];
         if (catKey === 'tools') {
